@@ -29,9 +29,10 @@ type ServerConfig struct {
 	TLSCertFile          string
 	TLSKeyFile           string
 	MaxConcurrentStreams uint32
+	MetricsAddr          string
 }
 
-func ServerConfigFromEnv(defaultPort string) (ServerConfig, error) {
+func ServerConfigFromEnv(defaultPort, defaultMetricsAddr string) (ServerConfig, error) {
 	bindIP := os.Getenv("INTERNAL_BIND_IP")
 	if bindIP == "" {
 		return ServerConfig{}, errors.New("INTERNAL_BIND_IP is not set (use the private IP the gateway connects to)")
@@ -59,6 +60,11 @@ func ServerConfigFromEnv(defaultPort string) (ServerConfig, error) {
 		timeout = time.Duration(ms) * time.Millisecond
 	}
 
+	metricsAddr, err := MetricsAddrFromEnv(defaultMetricsAddr)
+	if err != nil {
+		return ServerConfig{}, err
+	}
+
 	cfg := ServerConfig{
 		Addr:                 net.JoinHostPort(bindIP, port),
 		AuthToken:            token,
@@ -66,6 +72,7 @@ func ServerConfigFromEnv(defaultPort string) (ServerConfig, error) {
 		TLSCertFile:          os.Getenv("INTERNAL_TLS_CERT"),
 		TLSKeyFile:           os.Getenv("INTERNAL_TLS_KEY"),
 		MaxConcurrentStreams: 100,
+		MetricsAddr:          metricsAddr,
 	}
 	if (cfg.TLSCertFile == "") != (cfg.TLSKeyFile == "") {
 		return ServerConfig{}, errors.New("INTERNAL_TLS_CERT and INTERNAL_TLS_KEY must be set together")
@@ -83,8 +90,10 @@ func TokenFromEnv() (string, error) {
 
 type Server struct {
 	*grpc.Server
-	health *health.Server
-	addr   string
+	health      *health.Server
+	addr        string
+	metrics     *serverMetrics
+	metricsAddr string
 }
 
 func NewServer(cfg ServerConfig, validator protovalidate.Validator) (*Server, error) {
@@ -95,8 +104,10 @@ func NewServer(cfg ServerConfig, validator protovalidate.Validator) (*Server, er
 		return nil, errors.New("timeout must be positive")
 	}
 
+	metrics := newServerMetrics()
 	opts := []grpc.ServerOption{
 		grpc.ChainUnaryInterceptor(
+			metrics.interceptor(),
 			recoveryInterceptor(),
 			loggingInterceptor(),
 			authInterceptor(cfg.AuthToken),
@@ -129,7 +140,7 @@ func NewServer(cfg ServerConfig, validator protovalidate.Validator) (*Server, er
 	hs := health.NewServer()
 	healthpb.RegisterHealthServer(srv, hs)
 
-	return &Server{Server: srv, health: hs, addr: cfg.Addr}, nil
+	return &Server{Server: srv, health: hs, addr: cfg.Addr, metrics: metrics, metricsAddr: cfg.MetricsAddr}, nil
 }
 
 func (s *Server) Run(shutdownTimeout time.Duration) error {
@@ -137,6 +148,14 @@ func (s *Server) Run(shutdownTimeout time.Duration) error {
 	if err != nil {
 		return fmt.Errorf("listen on %s: %w", s.addr, err)
 	}
+
+	s.metrics.initialize(s.GetServiceInfo())
+	stopMetrics, err := s.startMetrics()
+	if err != nil {
+		_ = lis.Close()
+		return err
+	}
+	defer stopMetrics()
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
