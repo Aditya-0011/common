@@ -11,6 +11,9 @@ modules:
   - path: wallet
     name: buf.build/Aditya-0011/wallet-contracts
 
+  - path: tools
+    name: buf.build/Aditya-0011/tools-contracts
+
 deps:
   - buf.build/bufbuild/protovalidate
   - buf.build/googleapis/googleapis

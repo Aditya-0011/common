@@ -180,6 +180,7 @@ type Identity struct {
 	Role               Role                   `protobuf:"varint,3,opt,name=role,proto3,enum=auth.Role" json:"role,omitempty"`
 	MustChangePassword bool                   `protobuf:"varint,4,opt,name=must_change_password,json=mustChangePassword,proto3" json:"must_change_password,omitempty"`
 	Projects           []string               `protobuf:"bytes,5,rep,name=projects,proto3" json:"projects,omitempty"`
+	Permissions        []string               `protobuf:"bytes,6,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
@@ -245,6 +246,13 @@ func (x *Identity) GetMustChangePassword() bool {
 func (x *Identity) GetProjects() []string {
 	if x != nil {
 		return x.Projects
+	}
+	return nil
+}
+
+func (x *Identity) GetPermissions() []string {
+	if x != nil {
+		return x.Permissions
 	}
 	return nil
 }
@@ -1101,6 +1109,74 @@ func (x *RecoveryCodeStatusResponse) GetGeneratedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+type Permission struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Slug          string                 `protobuf:"bytes,2,opt,name=slug,proto3" json:"slug,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description   string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Permission) Reset() {
+	*x = Permission{}
+	mi := &file_auth_auth_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Permission) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Permission) ProtoMessage() {}
+
+func (x *Permission) ProtoReflect() protoreflect.Message {
+	mi := &file_auth_auth_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Permission.ProtoReflect.Descriptor instead.
+func (*Permission) Descriptor() ([]byte, []int) {
+	return file_auth_auth_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *Permission) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *Permission) GetSlug() string {
+	if x != nil {
+		return x.Slug
+	}
+	return ""
+}
+
+func (x *Permission) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Permission) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
 type Project struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1112,13 +1188,14 @@ type Project struct {
 	Status        ProjectStatus          `protobuf:"varint,7,opt,name=status,proto3,enum=auth.ProjectStatus" json:"status,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Permissions   []*Permission          `protobuf:"bytes,10,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Project) Reset() {
 	*x = Project{}
-	mi := &file_auth_auth_proto_msgTypes[18]
+	mi := &file_auth_auth_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1130,7 +1207,7 @@ func (x *Project) String() string {
 func (*Project) ProtoMessage() {}
 
 func (x *Project) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[18]
+	mi := &file_auth_auth_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1143,7 +1220,7 @@ func (x *Project) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Project.ProtoReflect.Descriptor instead.
 func (*Project) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{18}
+	return file_auth_auth_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Project) GetId() int32 {
@@ -1209,6 +1286,13 @@ func (x *Project) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Project) GetPermissions() []*Permission {
+	if x != nil {
+		return x.Permissions
+	}
+	return nil
+}
+
 type ProjectsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Projects      []*Project             `protobuf:"bytes,1,rep,name=projects,proto3" json:"projects,omitempty"`
@@ -1218,7 +1302,7 @@ type ProjectsResponse struct {
 
 func (x *ProjectsResponse) Reset() {
 	*x = ProjectsResponse{}
-	mi := &file_auth_auth_proto_msgTypes[19]
+	mi := &file_auth_auth_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1230,7 +1314,7 @@ func (x *ProjectsResponse) String() string {
 func (*ProjectsResponse) ProtoMessage() {}
 
 func (x *ProjectsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[19]
+	mi := &file_auth_auth_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1243,7 +1327,7 @@ func (x *ProjectsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProjectsResponse.ProtoReflect.Descriptor instead.
 func (*ProjectsResponse) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{19}
+	return file_auth_auth_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ProjectsResponse) GetProjects() []*Project {
@@ -1269,7 +1353,7 @@ type SaveProjectRequest struct {
 
 func (x *SaveProjectRequest) Reset() {
 	*x = SaveProjectRequest{}
-	mi := &file_auth_auth_proto_msgTypes[20]
+	mi := &file_auth_auth_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1281,7 +1365,7 @@ func (x *SaveProjectRequest) String() string {
 func (*SaveProjectRequest) ProtoMessage() {}
 
 func (x *SaveProjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[20]
+	mi := &file_auth_auth_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1294,7 +1378,7 @@ func (x *SaveProjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SaveProjectRequest.ProtoReflect.Descriptor instead.
 func (*SaveProjectRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{20}
+	return file_auth_auth_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *SaveProjectRequest) GetUserId() int32 {
@@ -1363,7 +1447,7 @@ type DeleteProjectRequest struct {
 
 func (x *DeleteProjectRequest) Reset() {
 	*x = DeleteProjectRequest{}
-	mi := &file_auth_auth_proto_msgTypes[21]
+	mi := &file_auth_auth_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1375,7 +1459,7 @@ func (x *DeleteProjectRequest) String() string {
 func (*DeleteProjectRequest) ProtoMessage() {}
 
 func (x *DeleteProjectRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[21]
+	mi := &file_auth_auth_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1388,7 +1472,7 @@ func (x *DeleteProjectRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProjectRequest.ProtoReflect.Descriptor instead.
 func (*DeleteProjectRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{21}
+	return file_auth_auth_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DeleteProjectRequest) GetUserId() int32 {
@@ -1415,13 +1499,14 @@ type User struct {
 	ProjectIds         []int32                `protobuf:"varint,6,rep,packed,name=project_ids,json=projectIds,proto3" json:"project_ids,omitempty"`
 	CreatedAt          *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	LastLoginAt        *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=last_login_at,json=lastLoginAt,proto3,oneof" json:"last_login_at,omitempty"`
+	PermissionIds      []int32                `protobuf:"varint,9,rep,packed,name=permission_ids,json=permissionIds,proto3" json:"permission_ids,omitempty"`
 	unknownFields      protoimpl.UnknownFields
 	sizeCache          protoimpl.SizeCache
 }
 
 func (x *User) Reset() {
 	*x = User{}
-	mi := &file_auth_auth_proto_msgTypes[22]
+	mi := &file_auth_auth_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1433,7 +1518,7 @@ func (x *User) String() string {
 func (*User) ProtoMessage() {}
 
 func (x *User) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[22]
+	mi := &file_auth_auth_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1446,7 +1531,7 @@ func (x *User) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use User.ProtoReflect.Descriptor instead.
 func (*User) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{22}
+	return file_auth_auth_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *User) GetId() int32 {
@@ -1505,6 +1590,13 @@ func (x *User) GetLastLoginAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *User) GetPermissionIds() []int32 {
+	if x != nil {
+		return x.PermissionIds
+	}
+	return nil
+}
+
 type UsersResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Users         []*User                `protobuf:"bytes,1,rep,name=users,proto3" json:"users,omitempty"`
@@ -1514,7 +1606,7 @@ type UsersResponse struct {
 
 func (x *UsersResponse) Reset() {
 	*x = UsersResponse{}
-	mi := &file_auth_auth_proto_msgTypes[23]
+	mi := &file_auth_auth_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1526,7 +1618,7 @@ func (x *UsersResponse) String() string {
 func (*UsersResponse) ProtoMessage() {}
 
 func (x *UsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[23]
+	mi := &file_auth_auth_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1539,7 +1631,7 @@ func (x *UsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UsersResponse.ProtoReflect.Descriptor instead.
 func (*UsersResponse) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{23}
+	return file_auth_auth_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *UsersResponse) GetUsers() []*User {
@@ -1554,13 +1646,14 @@ type CreateUserRequest struct {
 	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Email         string                 `protobuf:"bytes,2,opt,name=email,proto3" json:"email,omitempty"`
 	ProjectIds    []int32                `protobuf:"varint,3,rep,packed,name=project_ids,json=projectIds,proto3" json:"project_ids,omitempty"`
+	PermissionIds []int32                `protobuf:"varint,4,rep,packed,name=permission_ids,json=permissionIds,proto3" json:"permission_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateUserRequest) Reset() {
 	*x = CreateUserRequest{}
-	mi := &file_auth_auth_proto_msgTypes[24]
+	mi := &file_auth_auth_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1572,7 +1665,7 @@ func (x *CreateUserRequest) String() string {
 func (*CreateUserRequest) ProtoMessage() {}
 
 func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[24]
+	mi := &file_auth_auth_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1678,7 @@ func (x *CreateUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{24}
+	return file_auth_auth_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CreateUserRequest) GetUserId() int32 {
@@ -1609,6 +1702,13 @@ func (x *CreateUserRequest) GetProjectIds() []int32 {
 	return nil
 }
 
+func (x *CreateUserRequest) GetPermissionIds() []int32 {
+	if x != nil {
+		return x.PermissionIds
+	}
+	return nil
+}
+
 type CreateUserResponse struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	User              *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
@@ -1619,7 +1719,7 @@ type CreateUserResponse struct {
 
 func (x *CreateUserResponse) Reset() {
 	*x = CreateUserResponse{}
-	mi := &file_auth_auth_proto_msgTypes[25]
+	mi := &file_auth_auth_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1631,7 +1731,7 @@ func (x *CreateUserResponse) String() string {
 func (*CreateUserResponse) ProtoMessage() {}
 
 func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[25]
+	mi := &file_auth_auth_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1644,7 +1744,7 @@ func (x *CreateUserResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateUserResponse.ProtoReflect.Descriptor instead.
 func (*CreateUserResponse) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{25}
+	return file_auth_auth_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *CreateUserResponse) GetUser() *User {
@@ -1671,7 +1771,7 @@ type TargetUserRequest struct {
 
 func (x *TargetUserRequest) Reset() {
 	*x = TargetUserRequest{}
-	mi := &file_auth_auth_proto_msgTypes[26]
+	mi := &file_auth_auth_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1683,7 +1783,7 @@ func (x *TargetUserRequest) String() string {
 func (*TargetUserRequest) ProtoMessage() {}
 
 func (x *TargetUserRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[26]
+	mi := &file_auth_auth_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1696,7 +1796,7 @@ func (x *TargetUserRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TargetUserRequest.ProtoReflect.Descriptor instead.
 func (*TargetUserRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{26}
+	return file_auth_auth_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *TargetUserRequest) GetUserId() int32 {
@@ -1722,7 +1822,7 @@ type TemporaryPasswordResponse struct {
 
 func (x *TemporaryPasswordResponse) Reset() {
 	*x = TemporaryPasswordResponse{}
-	mi := &file_auth_auth_proto_msgTypes[27]
+	mi := &file_auth_auth_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1734,7 +1834,7 @@ func (x *TemporaryPasswordResponse) String() string {
 func (*TemporaryPasswordResponse) ProtoMessage() {}
 
 func (x *TemporaryPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[27]
+	mi := &file_auth_auth_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1747,7 +1847,7 @@ func (x *TemporaryPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TemporaryPasswordResponse.ProtoReflect.Descriptor instead.
 func (*TemporaryPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{27}
+	return file_auth_auth_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *TemporaryPasswordResponse) GetTemporaryPassword() string {
@@ -1768,7 +1868,7 @@ type SetUserStatusRequest struct {
 
 func (x *SetUserStatusRequest) Reset() {
 	*x = SetUserStatusRequest{}
-	mi := &file_auth_auth_proto_msgTypes[28]
+	mi := &file_auth_auth_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1780,7 +1880,7 @@ func (x *SetUserStatusRequest) String() string {
 func (*SetUserStatusRequest) ProtoMessage() {}
 
 func (x *SetUserStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[28]
+	mi := &file_auth_auth_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1793,7 +1893,7 @@ func (x *SetUserStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserStatusRequest.ProtoReflect.Descriptor instead.
 func (*SetUserStatusRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{28}
+	return file_auth_auth_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *SetUserStatusRequest) GetUserId() int32 {
@@ -1822,13 +1922,14 @@ type SetUserProjectsRequest struct {
 	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	TargetUserId  int32                  `protobuf:"varint,2,opt,name=target_user_id,json=targetUserId,proto3" json:"target_user_id,omitempty"`
 	ProjectIds    []int32                `protobuf:"varint,3,rep,packed,name=project_ids,json=projectIds,proto3" json:"project_ids,omitempty"`
+	PermissionIds []int32                `protobuf:"varint,4,rep,packed,name=permission_ids,json=permissionIds,proto3" json:"permission_ids,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *SetUserProjectsRequest) Reset() {
 	*x = SetUserProjectsRequest{}
-	mi := &file_auth_auth_proto_msgTypes[29]
+	mi := &file_auth_auth_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1840,7 +1941,7 @@ func (x *SetUserProjectsRequest) String() string {
 func (*SetUserProjectsRequest) ProtoMessage() {}
 
 func (x *SetUserProjectsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_auth_auth_proto_msgTypes[29]
+	mi := &file_auth_auth_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1853,7 +1954,7 @@ func (x *SetUserProjectsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetUserProjectsRequest.ProtoReflect.Descriptor instead.
 func (*SetUserProjectsRequest) Descriptor() ([]byte, []int) {
-	return file_auth_auth_proto_rawDescGZIP(), []int{29}
+	return file_auth_auth_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *SetUserProjectsRequest) GetUserId() int32 {
@@ -1877,18 +1978,26 @@ func (x *SetUserProjectsRequest) GetProjectIds() []int32 {
 	return nil
 }
 
+func (x *SetUserProjectsRequest) GetPermissionIds() []int32 {
+	if x != nil {
+		return x.PermissionIds
+	}
+	return nil
+}
+
 var File_auth_auth_proto protoreflect.FileDescriptor
 
 const file_auth_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x0fauth/auth.proto\x12\x04auth\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa7\x01\n" +
+	"\x0fauth/auth.proto\x12\x04auth\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xc9\x01\n" +
 	"\bIdentity\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\x05R\x06userId\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1e\n" +
 	"\x04role\x18\x03 \x01(\x0e2\n" +
 	".auth.RoleR\x04role\x120\n" +
 	"\x14must_change_password\x18\x04 \x01(\bR\x12mustChangePassword\x12\x1a\n" +
-	"\bprojects\x18\x05 \x03(\tR\bprojects\"/\n" +
+	"\bprojects\x18\x05 \x03(\tR\bprojects\x12 \n" +
+	"\vpermissions\x18\x06 \x03(\tR\vpermissions\"/\n" +
 	"\vUserRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\"*\n" +
 	"\x0eSimpleResponse\x12\x18\n" +
@@ -1946,7 +2055,13 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\x1aRecoveryCodeStatusResponse\x12\x1c\n" +
 	"\tremaining\x18\x01 \x01(\x05R\tremaining\x12B\n" +
 	"\fgenerated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\vgeneratedAt\x88\x01\x01B\x0f\n" +
-	"\r_generated_at\"\xac\x02\n" +
+	"\r_generated_at\"f\n" +
+	"\n" +
+	"Permission\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
+	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\"\xe0\x02\n" +
 	"\aProject\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04slug\x18\x02 \x01(\tR\x04slug\x12\x12\n" +
@@ -1958,7 +2073,9 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"=\n" +
+	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x122\n" +
+	"\vpermissions\x18\n" +
+	" \x03(\v2\x10.auth.PermissionR\vpermissions\"=\n" +
 	"\x10ProjectsResponse\x12)\n" +
 	"\bprojects\x18\x01 \x03(\v2\r.auth.ProjectR\bprojects\"\xdf\x02\n" +
 	"\x12SaveProjectRequest\x12 \n" +
@@ -1974,7 +2091,7 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x06status\"Q\n" +
 	"\x14DeleteProjectRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
-	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"\xdb\x02\n" +
+	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"\x82\x03\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x14\n" +
 	"\x05email\x18\x02 \x01(\tR\x05email\x12\x1e\n" +
@@ -1986,16 +2103,18 @@ const file_auth_auth_proto_rawDesc = "" +
 	"projectIds\x129\n" +
 	"\n" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12C\n" +
-	"\rlast_login_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x00R\vlastLoginAt\x88\x01\x01B\x10\n" +
+	"\rlast_login_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x00R\vlastLoginAt\x88\x01\x01\x12%\n" +
+	"\x0epermission_ids\x18\t \x03(\x05R\rpermissionIdsB\x10\n" +
 	"\x0e_last_login_at\"1\n" +
 	"\rUsersResponse\x12 \n" +
 	"\x05users\x18\x01 \x03(\v2\n" +
-	".auth.UserR\x05users\"\x85\x01\n" +
+	".auth.UserR\x05users\"\xba\x01\n" +
 	"\x11CreateUserRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x1f\n" +
 	"\x05email\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x18d`\x01R\x05email\x12-\n" +
 	"\vproject_ids\x18\x03 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\n" +
-	"projectIds\"c\n" +
+	"projectIds\x123\n" +
+	"\x0epermission_ids\x18\x04 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\rpermissionIds\"c\n" +
 	"\x12CreateUserResponse\x12\x1e\n" +
 	"\x04user\x18\x01 \x01(\v2\n" +
 	".auth.UserR\x04user\x12-\n" +
@@ -2009,12 +2128,13 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
 	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\x124\n" +
 	"\x06status\x18\x03 \x01(\x0e2\x10.auth.UserStatusB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x06status\"\x98\x01\n" +
+	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\x06status\"\xcd\x01\n" +
 	"\x16SetUserProjectsRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
 	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\x12-\n" +
 	"\vproject_ids\x18\x03 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\n" +
-	"projectIds*=\n" +
+	"projectIds\x123\n" +
+	"\x0epermission_ids\x18\x04 \x03(\x05B\f\xbaH\t\x92\x01\x06\"\x04\x1a\x02 \x00R\rpermissionIds*=\n" +
 	"\x04Role\x12\x14\n" +
 	"\x10ROLE_UNSPECIFIED\x10\x00\x12\x0e\n" +
 	"\n" +
@@ -2071,7 +2191,7 @@ func file_auth_auth_proto_rawDescGZIP() []byte {
 }
 
 var file_auth_auth_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
+var file_auth_auth_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_auth_auth_proto_goTypes = []any{
 	(Role)(0),                          // 0: auth.Role
 	(UserStatus)(0),                    // 1: auth.UserStatus
@@ -2094,91 +2214,93 @@ var file_auth_auth_proto_goTypes = []any{
 	(*PasswordConfirmRequest)(nil),     // 18: auth.PasswordConfirmRequest
 	(*RecoveryCodesResponse)(nil),      // 19: auth.RecoveryCodesResponse
 	(*RecoveryCodeStatusResponse)(nil), // 20: auth.RecoveryCodeStatusResponse
-	(*Project)(nil),                    // 21: auth.Project
-	(*ProjectsResponse)(nil),           // 22: auth.ProjectsResponse
-	(*SaveProjectRequest)(nil),         // 23: auth.SaveProjectRequest
-	(*DeleteProjectRequest)(nil),       // 24: auth.DeleteProjectRequest
-	(*User)(nil),                       // 25: auth.User
-	(*UsersResponse)(nil),              // 26: auth.UsersResponse
-	(*CreateUserRequest)(nil),          // 27: auth.CreateUserRequest
-	(*CreateUserResponse)(nil),         // 28: auth.CreateUserResponse
-	(*TargetUserRequest)(nil),          // 29: auth.TargetUserRequest
-	(*TemporaryPasswordResponse)(nil),  // 30: auth.TemporaryPasswordResponse
-	(*SetUserStatusRequest)(nil),       // 31: auth.SetUserStatusRequest
-	(*SetUserProjectsRequest)(nil),     // 32: auth.SetUserProjectsRequest
-	(*timestamppb.Timestamp)(nil),      // 33: google.protobuf.Timestamp
+	(*Permission)(nil),                 // 21: auth.Permission
+	(*Project)(nil),                    // 22: auth.Project
+	(*ProjectsResponse)(nil),           // 23: auth.ProjectsResponse
+	(*SaveProjectRequest)(nil),         // 24: auth.SaveProjectRequest
+	(*DeleteProjectRequest)(nil),       // 25: auth.DeleteProjectRequest
+	(*User)(nil),                       // 26: auth.User
+	(*UsersResponse)(nil),              // 27: auth.UsersResponse
+	(*CreateUserRequest)(nil),          // 28: auth.CreateUserRequest
+	(*CreateUserResponse)(nil),         // 29: auth.CreateUserResponse
+	(*TargetUserRequest)(nil),          // 30: auth.TargetUserRequest
+	(*TemporaryPasswordResponse)(nil),  // 31: auth.TemporaryPasswordResponse
+	(*SetUserStatusRequest)(nil),       // 32: auth.SetUserStatusRequest
+	(*SetUserProjectsRequest)(nil),     // 33: auth.SetUserProjectsRequest
+	(*timestamppb.Timestamp)(nil),      // 34: google.protobuf.Timestamp
 }
 var file_auth_auth_proto_depIdxs = []int32{
 	0,  // 0: auth.Identity.role:type_name -> auth.Role
-	33, // 1: auth.GetKeyResponse.updated_at:type_name -> google.protobuf.Timestamp
+	34, // 1: auth.GetKeyResponse.updated_at:type_name -> google.protobuf.Timestamp
 	3,  // 2: auth.ApiKeyIdentity.identity:type_name -> auth.Identity
-	33, // 3: auth.RotateKeyResponse.updated_at:type_name -> google.protobuf.Timestamp
-	33, // 4: auth.RecoveryCodeStatusResponse.generated_at:type_name -> google.protobuf.Timestamp
+	34, // 3: auth.RotateKeyResponse.updated_at:type_name -> google.protobuf.Timestamp
+	34, // 4: auth.RecoveryCodeStatusResponse.generated_at:type_name -> google.protobuf.Timestamp
 	2,  // 5: auth.Project.status:type_name -> auth.ProjectStatus
-	33, // 6: auth.Project.created_at:type_name -> google.protobuf.Timestamp
-	33, // 7: auth.Project.updated_at:type_name -> google.protobuf.Timestamp
-	21, // 8: auth.ProjectsResponse.projects:type_name -> auth.Project
-	2,  // 9: auth.SaveProjectRequest.status:type_name -> auth.ProjectStatus
-	0,  // 10: auth.User.role:type_name -> auth.Role
-	1,  // 11: auth.User.status:type_name -> auth.UserStatus
-	33, // 12: auth.User.created_at:type_name -> google.protobuf.Timestamp
-	33, // 13: auth.User.last_login_at:type_name -> google.protobuf.Timestamp
-	25, // 14: auth.UsersResponse.users:type_name -> auth.User
-	25, // 15: auth.CreateUserResponse.user:type_name -> auth.User
-	1,  // 16: auth.SetUserStatusRequest.status:type_name -> auth.UserStatus
-	6,  // 17: auth.AuthService.Login:input_type -> auth.LoginRequest
-	7,  // 18: auth.AuthService.ValidateKey:input_type -> auth.ValidateKeyRequest
-	4,  // 19: auth.AuthService.GetIdentity:input_type -> auth.UserRequest
-	15, // 20: auth.AuthService.CompleteFirstLogin:input_type -> auth.CompleteFirstLoginRequest
-	16, // 21: auth.AuthService.ChangePassword:input_type -> auth.ChangePasswordRequest
-	17, // 22: auth.AuthService.ResetPassword:input_type -> auth.ResetPasswordRequest
-	4,  // 23: auth.AuthService.GetRecoveryCodeStatus:input_type -> auth.UserRequest
-	18, // 24: auth.AuthService.GenerateRecoveryCodes:input_type -> auth.PasswordConfirmRequest
-	18, // 25: auth.AuthService.DeleteRecoveryCodes:input_type -> auth.PasswordConfirmRequest
-	4,  // 26: auth.AuthService.GetKey:input_type -> auth.UserRequest
-	4,  // 27: auth.AuthService.RotateKey:input_type -> auth.UserRequest
-	4,  // 28: auth.AuthService.RevokeKey:input_type -> auth.UserRequest
-	11, // 29: auth.AuthService.SetKeyOrigins:input_type -> auth.SetKeyOriginsRequest
-	13, // 30: auth.AuthService.ListKeyOrigins:input_type -> auth.ListKeyOriginsRequest
-	4,  // 31: auth.AuthService.ListMyProjects:input_type -> auth.UserRequest
-	4,  // 32: auth.AuthService.ListProjects:input_type -> auth.UserRequest
-	23, // 33: auth.AuthService.SaveProject:input_type -> auth.SaveProjectRequest
-	24, // 34: auth.AuthService.DeleteProject:input_type -> auth.DeleteProjectRequest
-	4,  // 35: auth.AuthService.ListUsers:input_type -> auth.UserRequest
-	27, // 36: auth.AuthService.CreateUser:input_type -> auth.CreateUserRequest
-	29, // 37: auth.AuthService.ResetUserPassword:input_type -> auth.TargetUserRequest
-	31, // 38: auth.AuthService.SetUserStatus:input_type -> auth.SetUserStatusRequest
-	32, // 39: auth.AuthService.SetUserProjects:input_type -> auth.SetUserProjectsRequest
-	29, // 40: auth.AuthService.DeleteUser:input_type -> auth.TargetUserRequest
-	3,  // 41: auth.AuthService.Login:output_type -> auth.Identity
-	9,  // 42: auth.AuthService.ValidateKey:output_type -> auth.ApiKeyIdentity
-	3,  // 43: auth.AuthService.GetIdentity:output_type -> auth.Identity
-	19, // 44: auth.AuthService.CompleteFirstLogin:output_type -> auth.RecoveryCodesResponse
-	5,  // 45: auth.AuthService.ChangePassword:output_type -> auth.SimpleResponse
-	3,  // 46: auth.AuthService.ResetPassword:output_type -> auth.Identity
-	20, // 47: auth.AuthService.GetRecoveryCodeStatus:output_type -> auth.RecoveryCodeStatusResponse
-	19, // 48: auth.AuthService.GenerateRecoveryCodes:output_type -> auth.RecoveryCodesResponse
-	5,  // 49: auth.AuthService.DeleteRecoveryCodes:output_type -> auth.SimpleResponse
-	8,  // 50: auth.AuthService.GetKey:output_type -> auth.GetKeyResponse
-	14, // 51: auth.AuthService.RotateKey:output_type -> auth.RotateKeyResponse
-	10, // 52: auth.AuthService.RevokeKey:output_type -> auth.RevokeKeyResponse
-	12, // 53: auth.AuthService.SetKeyOrigins:output_type -> auth.KeyOriginsResponse
-	12, // 54: auth.AuthService.ListKeyOrigins:output_type -> auth.KeyOriginsResponse
-	22, // 55: auth.AuthService.ListMyProjects:output_type -> auth.ProjectsResponse
-	22, // 56: auth.AuthService.ListProjects:output_type -> auth.ProjectsResponse
-	5,  // 57: auth.AuthService.SaveProject:output_type -> auth.SimpleResponse
-	5,  // 58: auth.AuthService.DeleteProject:output_type -> auth.SimpleResponse
-	26, // 59: auth.AuthService.ListUsers:output_type -> auth.UsersResponse
-	28, // 60: auth.AuthService.CreateUser:output_type -> auth.CreateUserResponse
-	30, // 61: auth.AuthService.ResetUserPassword:output_type -> auth.TemporaryPasswordResponse
-	5,  // 62: auth.AuthService.SetUserStatus:output_type -> auth.SimpleResponse
-	5,  // 63: auth.AuthService.SetUserProjects:output_type -> auth.SimpleResponse
-	5,  // 64: auth.AuthService.DeleteUser:output_type -> auth.SimpleResponse
-	41, // [41:65] is the sub-list for method output_type
-	17, // [17:41] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	34, // 6: auth.Project.created_at:type_name -> google.protobuf.Timestamp
+	34, // 7: auth.Project.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 8: auth.Project.permissions:type_name -> auth.Permission
+	22, // 9: auth.ProjectsResponse.projects:type_name -> auth.Project
+	2,  // 10: auth.SaveProjectRequest.status:type_name -> auth.ProjectStatus
+	0,  // 11: auth.User.role:type_name -> auth.Role
+	1,  // 12: auth.User.status:type_name -> auth.UserStatus
+	34, // 13: auth.User.created_at:type_name -> google.protobuf.Timestamp
+	34, // 14: auth.User.last_login_at:type_name -> google.protobuf.Timestamp
+	26, // 15: auth.UsersResponse.users:type_name -> auth.User
+	26, // 16: auth.CreateUserResponse.user:type_name -> auth.User
+	1,  // 17: auth.SetUserStatusRequest.status:type_name -> auth.UserStatus
+	6,  // 18: auth.AuthService.Login:input_type -> auth.LoginRequest
+	7,  // 19: auth.AuthService.ValidateKey:input_type -> auth.ValidateKeyRequest
+	4,  // 20: auth.AuthService.GetIdentity:input_type -> auth.UserRequest
+	15, // 21: auth.AuthService.CompleteFirstLogin:input_type -> auth.CompleteFirstLoginRequest
+	16, // 22: auth.AuthService.ChangePassword:input_type -> auth.ChangePasswordRequest
+	17, // 23: auth.AuthService.ResetPassword:input_type -> auth.ResetPasswordRequest
+	4,  // 24: auth.AuthService.GetRecoveryCodeStatus:input_type -> auth.UserRequest
+	18, // 25: auth.AuthService.GenerateRecoveryCodes:input_type -> auth.PasswordConfirmRequest
+	18, // 26: auth.AuthService.DeleteRecoveryCodes:input_type -> auth.PasswordConfirmRequest
+	4,  // 27: auth.AuthService.GetKey:input_type -> auth.UserRequest
+	4,  // 28: auth.AuthService.RotateKey:input_type -> auth.UserRequest
+	4,  // 29: auth.AuthService.RevokeKey:input_type -> auth.UserRequest
+	11, // 30: auth.AuthService.SetKeyOrigins:input_type -> auth.SetKeyOriginsRequest
+	13, // 31: auth.AuthService.ListKeyOrigins:input_type -> auth.ListKeyOriginsRequest
+	4,  // 32: auth.AuthService.ListMyProjects:input_type -> auth.UserRequest
+	4,  // 33: auth.AuthService.ListProjects:input_type -> auth.UserRequest
+	24, // 34: auth.AuthService.SaveProject:input_type -> auth.SaveProjectRequest
+	25, // 35: auth.AuthService.DeleteProject:input_type -> auth.DeleteProjectRequest
+	4,  // 36: auth.AuthService.ListUsers:input_type -> auth.UserRequest
+	28, // 37: auth.AuthService.CreateUser:input_type -> auth.CreateUserRequest
+	30, // 38: auth.AuthService.ResetUserPassword:input_type -> auth.TargetUserRequest
+	32, // 39: auth.AuthService.SetUserStatus:input_type -> auth.SetUserStatusRequest
+	33, // 40: auth.AuthService.SetUserProjects:input_type -> auth.SetUserProjectsRequest
+	30, // 41: auth.AuthService.DeleteUser:input_type -> auth.TargetUserRequest
+	3,  // 42: auth.AuthService.Login:output_type -> auth.Identity
+	9,  // 43: auth.AuthService.ValidateKey:output_type -> auth.ApiKeyIdentity
+	3,  // 44: auth.AuthService.GetIdentity:output_type -> auth.Identity
+	19, // 45: auth.AuthService.CompleteFirstLogin:output_type -> auth.RecoveryCodesResponse
+	5,  // 46: auth.AuthService.ChangePassword:output_type -> auth.SimpleResponse
+	3,  // 47: auth.AuthService.ResetPassword:output_type -> auth.Identity
+	20, // 48: auth.AuthService.GetRecoveryCodeStatus:output_type -> auth.RecoveryCodeStatusResponse
+	19, // 49: auth.AuthService.GenerateRecoveryCodes:output_type -> auth.RecoveryCodesResponse
+	5,  // 50: auth.AuthService.DeleteRecoveryCodes:output_type -> auth.SimpleResponse
+	8,  // 51: auth.AuthService.GetKey:output_type -> auth.GetKeyResponse
+	14, // 52: auth.AuthService.RotateKey:output_type -> auth.RotateKeyResponse
+	10, // 53: auth.AuthService.RevokeKey:output_type -> auth.RevokeKeyResponse
+	12, // 54: auth.AuthService.SetKeyOrigins:output_type -> auth.KeyOriginsResponse
+	12, // 55: auth.AuthService.ListKeyOrigins:output_type -> auth.KeyOriginsResponse
+	23, // 56: auth.AuthService.ListMyProjects:output_type -> auth.ProjectsResponse
+	23, // 57: auth.AuthService.ListProjects:output_type -> auth.ProjectsResponse
+	5,  // 58: auth.AuthService.SaveProject:output_type -> auth.SimpleResponse
+	5,  // 59: auth.AuthService.DeleteProject:output_type -> auth.SimpleResponse
+	27, // 60: auth.AuthService.ListUsers:output_type -> auth.UsersResponse
+	29, // 61: auth.AuthService.CreateUser:output_type -> auth.CreateUserResponse
+	31, // 62: auth.AuthService.ResetUserPassword:output_type -> auth.TemporaryPasswordResponse
+	5,  // 63: auth.AuthService.SetUserStatus:output_type -> auth.SimpleResponse
+	5,  // 64: auth.AuthService.SetUserProjects:output_type -> auth.SimpleResponse
+	5,  // 65: auth.AuthService.DeleteUser:output_type -> auth.SimpleResponse
+	42, // [42:66] is the sub-list for method output_type
+	18, // [18:42] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_auth_auth_proto_init() }
@@ -2187,14 +2309,14 @@ func file_auth_auth_proto_init() {
 		return
 	}
 	file_auth_auth_proto_msgTypes[17].OneofWrappers = []any{}
-	file_auth_auth_proto_msgTypes[22].OneofWrappers = []any{}
+	file_auth_auth_proto_msgTypes[23].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_auth_auth_proto_rawDesc), len(file_auth_auth_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   30,
+			NumMessages:   31,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package wallet;
+
+import "wallet/common.proto";
+
+option csharp_namespace = "Wallet";
+option go_package = "github.com/Aditya-0011/common/contracts/go/wallet;wallet";
+
+service UserDataService {
+  rpc PurgeUser(PurgeUserRequest) returns (SimpleResponse);
+  rpc ListUserIds(ListUserIdsRequest) returns (UserIdsResponse);
+}

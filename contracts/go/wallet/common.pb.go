@@ -162,6 +162,146 @@ func (x *DeleteRequest) GetId() int32 {
 	return 0
 }
 
+type PurgeUserRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TargetUserId  int32                  `protobuf:"varint,2,opt,name=target_user_id,json=targetUserId,proto3" json:"target_user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PurgeUserRequest) Reset() {
+	*x = PurgeUserRequest{}
+	mi := &file_wallet_common_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PurgeUserRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PurgeUserRequest) ProtoMessage() {}
+
+func (x *PurgeUserRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_wallet_common_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PurgeUserRequest.ProtoReflect.Descriptor instead.
+func (*PurgeUserRequest) Descriptor() ([]byte, []int) {
+	return file_wallet_common_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PurgeUserRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *PurgeUserRequest) GetTargetUserId() int32 {
+	if x != nil {
+		return x.TargetUserId
+	}
+	return 0
+}
+
+type ListUserIdsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListUserIdsRequest) Reset() {
+	*x = ListUserIdsRequest{}
+	mi := &file_wallet_common_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListUserIdsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListUserIdsRequest) ProtoMessage() {}
+
+func (x *ListUserIdsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_wallet_common_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListUserIdsRequest.ProtoReflect.Descriptor instead.
+func (*ListUserIdsRequest) Descriptor() ([]byte, []int) {
+	return file_wallet_common_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ListUserIdsRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+type UserIdsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserIds       []int32                `protobuf:"varint,1,rep,packed,name=user_ids,json=userIds,proto3" json:"user_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UserIdsResponse) Reset() {
+	*x = UserIdsResponse{}
+	mi := &file_wallet_common_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UserIdsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UserIdsResponse) ProtoMessage() {}
+
+func (x *UserIdsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_wallet_common_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UserIdsResponse.ProtoReflect.Descriptor instead.
+func (*UserIdsResponse) Descriptor() ([]byte, []int) {
+	return file_wallet_common_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UserIdsResponse) GetUserIds() []int32 {
+	if x != nil {
+		return x.UserIds
+	}
+	return nil
+}
+
 var File_wallet_common_proto protoreflect.FileDescriptor
 
 const file_wallet_common_proto_rawDesc = "" +
@@ -173,7 +313,14 @@ const file_wallet_common_proto_rawDesc = "" +
 	"\amessage\x18\x01 \x01(\tR\amessage\"J\n" +
 	"\rDeleteRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
-	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02idBCZ8github.com/Aditya-0011/common/contracts/go/wallet;wallet\xaa\x02\x06Walletb\x06proto3"
+	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"c\n" +
+	"\x10PurgeUserRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
+	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\"6\n" +
+	"\x12ListUserIdsRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\",\n" +
+	"\x0fUserIdsResponse\x12\x19\n" +
+	"\buser_ids\x18\x01 \x03(\x05R\auserIdsBCZ8github.com/Aditya-0011/common/contracts/go/wallet;wallet\xaa\x02\x06Walletb\x06proto3"
 
 var (
 	file_wallet_common_proto_rawDescOnce sync.Once
@@ -187,11 +334,14 @@ func file_wallet_common_proto_rawDescGZIP() []byte {
 	return file_wallet_common_proto_rawDescData
 }
 
-var file_wallet_common_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_wallet_common_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
 var file_wallet_common_proto_goTypes = []any{
-	(*SimpleRequest)(nil),  // 0: wallet.SimpleRequest
-	(*SimpleResponse)(nil), // 1: wallet.SimpleResponse
-	(*DeleteRequest)(nil),  // 2: wallet.DeleteRequest
+	(*SimpleRequest)(nil),      // 0: wallet.SimpleRequest
+	(*SimpleResponse)(nil),     // 1: wallet.SimpleResponse
+	(*DeleteRequest)(nil),      // 2: wallet.DeleteRequest
+	(*PurgeUserRequest)(nil),   // 3: wallet.PurgeUserRequest
+	(*ListUserIdsRequest)(nil), // 4: wallet.ListUserIdsRequest
+	(*UserIdsResponse)(nil),    // 5: wallet.UserIdsResponse
 }
 var file_wallet_common_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
@@ -212,7 +362,7 @@ func file_wallet_common_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_wallet_common_proto_rawDesc), len(file_wallet_common_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   6,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

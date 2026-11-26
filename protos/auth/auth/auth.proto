@@ -32,6 +32,7 @@ message Identity {
   Role role = 3;
   bool must_change_password = 4;
   repeated string projects = 5;
+  repeated string permissions = 6;
 }
 
 message UserRequest {
@@ -151,6 +152,13 @@ message RecoveryCodeStatusResponse {
   optional google.protobuf.Timestamp generated_at = 2;
 }
 
+message Permission {
+  int32 id = 1;
+  string slug = 2;
+  string name = 3;
+  string description = 4;
+}
+
 message Project {
   int32 id = 1;
   string slug = 2;
@@ -161,6 +169,7 @@ message Project {
   ProjectStatus status = 7;
   google.protobuf.Timestamp created_at = 8;
   google.protobuf.Timestamp updated_at = 9;
+  repeated Permission permissions = 10;
 }
 
 message ProjectsResponse {
@@ -202,6 +211,7 @@ message User {
   repeated int32 project_ids = 6;
   google.protobuf.Timestamp created_at = 7;
   optional google.protobuf.Timestamp last_login_at = 8;
+  repeated int32 permission_ids = 9;
 }
 
 message UsersResponse {
@@ -215,6 +225,7 @@ message CreateUserRequest {
     (buf.validate.field).string.max_len = 100
   ];
   repeated int32 project_ids = 3 [(buf.validate.field).repeated.items.int32.gt = 0];
+  repeated int32 permission_ids = 4 [(buf.validate.field).repeated.items.int32.gt = 0];
 }
 
 message CreateUserResponse {
@@ -244,6 +255,7 @@ message SetUserProjectsRequest {
   int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
   int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
   repeated int32 project_ids = 3 [(buf.validate.field).repeated.items.int32.gt = 0];
+  repeated int32 permission_ids = 4 [(buf.validate.field).repeated.items.int32.gt = 0];
 }
 
 service AuthService {

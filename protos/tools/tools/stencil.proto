@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package tools;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+import "tools/common.proto";
+
+option go_package = "github.com/Aditya-0011/common/contracts/go/tools;tools";
+
+message Pattern {
+  int32 id = 1;
+  string title = 2;
+  string pattern = 3;
+  string delimiter = 4;
+  bool has_header = 5;
+  bool trim = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ListPatternsResponse {
+  repeated Pattern patterns = 1;
+}
+
+message SavePatternRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gte = 0];
+  string title = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 100
+  ];
+  string pattern = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_bytes = 20000
+  ];
+  string delimiter = 5 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 8
+  ];
+  bool has_header = 6;
+  bool trim = 7;
+}
+
+service StencilService {
+  rpc ListPatterns(SimpleRequest) returns (ListPatternsResponse);
+  rpc SavePattern(SavePatternRequest) returns (Pattern);
+  rpc DeletePattern(DeleteRequest) returns (SimpleResponse);
+}

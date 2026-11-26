@@ -3,6 +3,7 @@ inputs:
   - directory: protos/auth
   - directory: protos/manager
   - directory: protos/wallet
+  - directory: protos/tools
 plugins:
   - remote: buf.build/protocolbuffers/go:v1.36.12
     out: contracts/go

@@ -1,0 +1,168 @@
+syntax = "proto3";
+
+package tools;
+
+import "buf/validate/validate.proto";
+import "google/protobuf/timestamp.proto";
+import "tools/common.proto";
+
+option go_package = "github.com/Aditya-0011/common/contracts/go/tools;tools";
+
+message NoteSummary {
+  int32 id = 1;
+  string folder = 2;
+  string title = 3;
+  int32 size = 4;
+  int32 version = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message NoteQuota {
+  int32 max_notes = 1;
+  int32 max_bytes = 2;
+  int32 used_notes = 3;
+  int32 used_bytes = 4;
+}
+
+message ListNotesResponse {
+  repeated NoteSummary notes = 1;
+  NoteQuota quota = 2;
+}
+
+message NoteLock {
+  string editor_id = 1;
+  string editor_label = 2;
+  google.protobuf.Timestamp locked_at = 3;
+  google.protobuf.Timestamp expires_at = 4;
+}
+
+message Note {
+  NoteSummary summary = 1;
+  string content = 2;
+  optional NoteLock lock = 3;
+}
+
+message GetNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message CreateNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string folder = 2 [
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^$|^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+  string title = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 120,
+    (buf.validate.field).string.pattern = "^[^/\\\\\\p{Cc}]+$"
+  ];
+  string content = 4 [(buf.validate.field).string.max_bytes = 1048576];
+}
+
+message SaveNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  string editor_id = 3 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
+  int32 version = 4 [(buf.validate.field).int32.gt = 0];
+  string content = 5 [(buf.validate.field).string.max_bytes = 1048576];
+}
+
+message RenameNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  string folder = 3 [
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^$|^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+  string title = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 120,
+    (buf.validate.field).string.pattern = "^[^/\\\\\\p{Cc}]+$"
+  ];
+  optional string editor_id = 5 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
+}
+
+message DeleteNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  optional string editor_id = 3 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
+}
+
+message MoveFolderRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string from_folder = 2 [
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+  string to_folder = 3 [
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^$|^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+}
+
+message DeleteFolderRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string folder = 2 [
+    (buf.validate.field).string.max_len = 255,
+    (buf.validate.field).string.pattern = "^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+}
+
+message LockNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  string editor_id = 3 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
+  string editor_label = 4 [(buf.validate.field).string.max_len = 60];
+  bool take_over = 5;
+}
+
+message LockNoteResponse {
+  bool acquired = 1;
+  NoteLock lock = 2;
+  int32 version = 3;
+}
+
+message ReleaseNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  string editor_id = 3 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
+}
+
+message TargetQuotaRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message SetNoteQuotaRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
+  int32 max_notes = 3 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 100000
+  ];
+  int32 max_bytes = 4 [
+    (buf.validate.field).int32.gte = 1048576,
+    (buf.validate.field).int32.lte = 2147483647
+  ];
+}
+
+service FolioService {
+  rpc ListNotes(SimpleRequest) returns (ListNotesResponse);
+  rpc GetNote(GetNoteRequest) returns (Note);
+  rpc CreateNote(CreateNoteRequest) returns (NoteSummary);
+  rpc SaveNote(SaveNoteRequest) returns (NoteSummary);
+  rpc RenameNote(RenameNoteRequest) returns (NoteSummary);
+  rpc DeleteNote(DeleteNoteRequest) returns (SimpleResponse);
+
+  rpc MoveFolder(MoveFolderRequest) returns (SimpleResponse);
+  rpc DeleteFolder(DeleteFolderRequest) returns (SimpleResponse);
+
+  rpc LockNote(LockNoteRequest) returns (LockNoteResponse);
+  rpc ReleaseNote(ReleaseNoteRequest) returns (SimpleResponse);
+
+  rpc GetNoteQuota(TargetQuotaRequest) returns (NoteQuota);
+  rpc SetNoteQuota(SetNoteQuotaRequest) returns (NoteQuota);
+}

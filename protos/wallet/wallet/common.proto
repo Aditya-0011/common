@@ -19,3 +19,16 @@ message DeleteRequest {
   int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
   int32 id = 2 [(buf.validate.field).int32.gt = 0];
 }
+
+message PurgeUserRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message ListUserIdsRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+}
+
+message UserIdsResponse {
+  repeated int32 user_ids = 1;
+}

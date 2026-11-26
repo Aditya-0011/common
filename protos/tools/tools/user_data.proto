@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package tools;
+
+import "tools/common.proto";
+
+option go_package = "github.com/Aditya-0011/common/contracts/go/tools;tools";
+
+service UserDataService {
+  rpc PurgeUser(PurgeUserRequest) returns (SimpleResponse);
+  rpc ListUserIds(ListUserIdsRequest) returns (UserIdsResponse);
+}
