@@ -8,7 +8,7 @@ A single source of truth for inter-service communication schemas.
 
 ## Overview
 
-The `common` repository acts as the central Protocol Buffers (`.proto`) schema registry for the platform. It provides type-safe and validated communication between the REST API gateway and the internal gRPC microservices (`auth`, `manager`, and `wallet`). Centralizing the contracts ensures that the headless portfolio CMS, the identity provider, and the wallet ecosystem stay strictly synchronized across languages.
+The `common` repository acts as the central Protocol Buffers (`.proto`) schema registry for the platform. It provides type-safe and validated communication between the REST API gateway and the internal gRPC microservices (`auth`, `manager`, `wallet`, and `tools`). Centralizing the contracts ensures that the headless portfolio CMS, the identity provider, the wallet, and the personal tools (Folio and Stencil) stay strictly synchronized across languages.
 
 ## Architecture
 
@@ -28,6 +28,8 @@ This section explains the technologies and physical layout of the contracts repo
 - `protos/auth/`: Auth service definitions
 - `protos/manager/`: Manager service definitions
 - `protos/wallet/`: Wallet service definitions
+- `protos/tools/`: Tools service definitions (Folio notes, encrypted-notes vault, publishing, Stencil patterns)
+- `user_data.proto` (in `manager`, `wallet` and `tools`): `UserDataService` with `PurgeUser` and `ListUserIds`, called only by the gateway for user deletion and the orphaned-data report
 - `protos/buf.gen.yaml`: Buf generation configuration for Go
 - `protos/buf.gen.csharp.yaml`: Buf generation configuration for C#
 
@@ -73,7 +75,7 @@ bun run contracts
 
 This regenerates the Go and C# code from the local protos and writes a workspace `go.work`.
 
-- **Go services** (Gateway, Auth, Manager) then build against `Contracts/contracts/go` instead of the version pinned in their `go.mod`.
+- **Go services** (Gateway, Auth, Manager, Tools) then build against `Contracts/contracts/go` instead of the version pinned in their `go.mod`.
 - **Wallet** references `Contracts/contracts/csharp/Contracts.csproj` directly whenever that folder exists and `CI` is not `true`.
 
 Production is unaffected. Each Docker build only receives its own service folder, so it never sees `go.work` or the local C# project, and it uses the published module or package. After pushing contract changes, bump the pins: `go get github.com/Aditya-0011/common/contracts/go@<sha>` in each Go service, and the `Contracts` version in `wallet.csproj`.

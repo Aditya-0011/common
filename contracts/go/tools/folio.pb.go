@@ -32,6 +32,9 @@ type NoteSummary struct {
 	Version       int32                  `protobuf:"varint,5,opt,name=version,proto3" json:"version,omitempty"`
 	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Encrypted     bool                   `protobuf:"varint,8,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
+	PublicId      string                 `protobuf:"bytes,9,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
+	Published     bool                   `protobuf:"varint,10,opt,name=published,proto3" json:"published,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -115,12 +118,35 @@ func (x *NoteSummary) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *NoteSummary) GetEncrypted() bool {
+	if x != nil {
+		return x.Encrypted
+	}
+	return false
+}
+
+func (x *NoteSummary) GetPublicId() string {
+	if x != nil {
+		return x.PublicId
+	}
+	return ""
+}
+
+func (x *NoteSummary) GetPublished() bool {
+	if x != nil {
+		return x.Published
+	}
+	return false
+}
+
 type NoteQuota struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MaxNotes      int32                  `protobuf:"varint,1,opt,name=max_notes,json=maxNotes,proto3" json:"max_notes,omitempty"`
 	MaxBytes      int32                  `protobuf:"varint,2,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
 	UsedNotes     int32                  `protobuf:"varint,3,opt,name=used_notes,json=usedNotes,proto3" json:"used_notes,omitempty"`
 	UsedBytes     int32                  `protobuf:"varint,4,opt,name=used_bytes,json=usedBytes,proto3" json:"used_bytes,omitempty"`
+	MaxPublished  int32                  `protobuf:"varint,5,opt,name=max_published,json=maxPublished,proto3" json:"max_published,omitempty"`
+	UsedPublished int32                  `protobuf:"varint,6,opt,name=used_published,json=usedPublished,proto3" json:"used_published,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -179,6 +205,20 @@ func (x *NoteQuota) GetUsedNotes() int32 {
 func (x *NoteQuota) GetUsedBytes() int32 {
 	if x != nil {
 		return x.UsedBytes
+	}
+	return 0
+}
+
+func (x *NoteQuota) GetMaxPublished() int32 {
+	if x != nil {
+		return x.MaxPublished
+	}
+	return 0
+}
+
+func (x *NoteQuota) GetUsedPublished() int32 {
+	if x != nil {
+		return x.UsedPublished
 	}
 	return 0
 }
@@ -308,6 +348,7 @@ type Note struct {
 	Summary       *NoteSummary           `protobuf:"bytes,1,opt,name=summary,proto3" json:"summary,omitempty"`
 	Content       string                 `protobuf:"bytes,2,opt,name=content,proto3" json:"content,omitempty"`
 	Lock          *NoteLock              `protobuf:"bytes,3,opt,name=lock,proto3,oneof" json:"lock,omitempty"`
+	Encrypted     bool                   `protobuf:"varint,4,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -361,6 +402,13 @@ func (x *Note) GetLock() *NoteLock {
 		return x.Lock
 	}
 	return nil
+}
+
+func (x *Note) GetEncrypted() bool {
+	if x != nil {
+		return x.Encrypted
+	}
+	return false
 }
 
 type GetNoteRequest struct {
@@ -421,6 +469,7 @@ type CreateNoteRequest struct {
 	Folder        string                 `protobuf:"bytes,2,opt,name=folder,proto3" json:"folder,omitempty"`
 	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	Content       string                 `protobuf:"bytes,4,opt,name=content,proto3" json:"content,omitempty"`
+	Encrypted     bool                   `protobuf:"varint,5,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -483,6 +532,13 @@ func (x *CreateNoteRequest) GetContent() string {
 	return ""
 }
 
+func (x *CreateNoteRequest) GetEncrypted() bool {
+	if x != nil {
+		return x.Encrypted
+	}
+	return false
+}
+
 type SaveNoteRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -490,6 +546,7 @@ type SaveNoteRequest struct {
 	EditorId      string                 `protobuf:"bytes,3,opt,name=editor_id,json=editorId,proto3" json:"editor_id,omitempty"`
 	Version       int32                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
 	Content       string                 `protobuf:"bytes,5,opt,name=content,proto3" json:"content,omitempty"`
+	Encrypted     bool                   `protobuf:"varint,6,opt,name=encrypted,proto3" json:"encrypted,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -557,6 +614,13 @@ func (x *SaveNoteRequest) GetContent() string {
 		return x.Content
 	}
 	return ""
+}
+
+func (x *SaveNoteRequest) GetEncrypted() bool {
+	if x != nil {
+		return x.Encrypted
+	}
+	return false
 }
 
 type RenameNoteRequest struct {
@@ -1061,6 +1125,7 @@ type SetNoteQuotaRequest struct {
 	TargetUserId  int32                  `protobuf:"varint,2,opt,name=target_user_id,json=targetUserId,proto3" json:"target_user_id,omitempty"`
 	MaxNotes      int32                  `protobuf:"varint,3,opt,name=max_notes,json=maxNotes,proto3" json:"max_notes,omitempty"`
 	MaxBytes      int32                  `protobuf:"varint,4,opt,name=max_bytes,json=maxBytes,proto3" json:"max_bytes,omitempty"`
+	MaxPublished  *int32                 `protobuf:"varint,5,opt,name=max_published,json=maxPublished,proto3,oneof" json:"max_published,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1123,11 +1188,910 @@ func (x *SetNoteQuotaRequest) GetMaxBytes() int32 {
 	return 0
 }
 
+func (x *SetNoteQuotaRequest) GetMaxPublished() int32 {
+	if x != nil && x.MaxPublished != nil {
+		return *x.MaxPublished
+	}
+	return 0
+}
+
+type NoteVault struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	KdfSalt            string                 `protobuf:"bytes,1,opt,name=kdf_salt,json=kdfSalt,proto3" json:"kdf_salt,omitempty"`
+	KdfIterations      int32                  `protobuf:"varint,2,opt,name=kdf_iterations,json=kdfIterations,proto3" json:"kdf_iterations,omitempty"`
+	WrappedKey         string                 `protobuf:"bytes,3,opt,name=wrapped_key,json=wrappedKey,proto3" json:"wrapped_key,omitempty"`
+	RecoverySalt       string                 `protobuf:"bytes,4,opt,name=recovery_salt,json=recoverySalt,proto3" json:"recovery_salt,omitempty"`
+	RecoveryIterations int32                  `protobuf:"varint,5,opt,name=recovery_iterations,json=recoveryIterations,proto3" json:"recovery_iterations,omitempty"`
+	RecoveryWrappedKey string                 `protobuf:"bytes,6,opt,name=recovery_wrapped_key,json=recoveryWrappedKey,proto3" json:"recovery_wrapped_key,omitempty"`
+	Version            int32                  `protobuf:"varint,7,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *NoteVault) Reset() {
+	*x = NoteVault{}
+	mi := &file_tools_folio_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoteVault) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoteVault) ProtoMessage() {}
+
+func (x *NoteVault) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoteVault.ProtoReflect.Descriptor instead.
+func (*NoteVault) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *NoteVault) GetKdfSalt() string {
+	if x != nil {
+		return x.KdfSalt
+	}
+	return ""
+}
+
+func (x *NoteVault) GetKdfIterations() int32 {
+	if x != nil {
+		return x.KdfIterations
+	}
+	return 0
+}
+
+func (x *NoteVault) GetWrappedKey() string {
+	if x != nil {
+		return x.WrappedKey
+	}
+	return ""
+}
+
+func (x *NoteVault) GetRecoverySalt() string {
+	if x != nil {
+		return x.RecoverySalt
+	}
+	return ""
+}
+
+func (x *NoteVault) GetRecoveryIterations() int32 {
+	if x != nil {
+		return x.RecoveryIterations
+	}
+	return 0
+}
+
+func (x *NoteVault) GetRecoveryWrappedKey() string {
+	if x != nil {
+		return x.RecoveryWrappedKey
+	}
+	return ""
+}
+
+func (x *NoteVault) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type GetNoteVaultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Vault         *NoteVault             `protobuf:"bytes,1,opt,name=vault,proto3,oneof" json:"vault,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetNoteVaultResponse) Reset() {
+	*x = GetNoteVaultResponse{}
+	mi := &file_tools_folio_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetNoteVaultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetNoteVaultResponse) ProtoMessage() {}
+
+func (x *GetNoteVaultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetNoteVaultResponse.ProtoReflect.Descriptor instead.
+func (*GetNoteVaultResponse) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GetNoteVaultResponse) GetVault() *NoteVault {
+	if x != nil {
+		return x.Vault
+	}
+	return nil
+}
+
+type SetupNoteVaultRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	UserId             int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	KdfSalt            string                 `protobuf:"bytes,2,opt,name=kdf_salt,json=kdfSalt,proto3" json:"kdf_salt,omitempty"`
+	KdfIterations      int32                  `protobuf:"varint,3,opt,name=kdf_iterations,json=kdfIterations,proto3" json:"kdf_iterations,omitempty"`
+	WrappedKey         string                 `protobuf:"bytes,4,opt,name=wrapped_key,json=wrappedKey,proto3" json:"wrapped_key,omitempty"`
+	RecoverySalt       string                 `protobuf:"bytes,5,opt,name=recovery_salt,json=recoverySalt,proto3" json:"recovery_salt,omitempty"`
+	RecoveryIterations int32                  `protobuf:"varint,6,opt,name=recovery_iterations,json=recoveryIterations,proto3" json:"recovery_iterations,omitempty"`
+	RecoveryWrappedKey string                 `protobuf:"bytes,7,opt,name=recovery_wrapped_key,json=recoveryWrappedKey,proto3" json:"recovery_wrapped_key,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *SetupNoteVaultRequest) Reset() {
+	*x = SetupNoteVaultRequest{}
+	mi := &file_tools_folio_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetupNoteVaultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetupNoteVaultRequest) ProtoMessage() {}
+
+func (x *SetupNoteVaultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetupNoteVaultRequest.ProtoReflect.Descriptor instead.
+func (*SetupNoteVaultRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *SetupNoteVaultRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *SetupNoteVaultRequest) GetKdfSalt() string {
+	if x != nil {
+		return x.KdfSalt
+	}
+	return ""
+}
+
+func (x *SetupNoteVaultRequest) GetKdfIterations() int32 {
+	if x != nil {
+		return x.KdfIterations
+	}
+	return 0
+}
+
+func (x *SetupNoteVaultRequest) GetWrappedKey() string {
+	if x != nil {
+		return x.WrappedKey
+	}
+	return ""
+}
+
+func (x *SetupNoteVaultRequest) GetRecoverySalt() string {
+	if x != nil {
+		return x.RecoverySalt
+	}
+	return ""
+}
+
+func (x *SetupNoteVaultRequest) GetRecoveryIterations() int32 {
+	if x != nil {
+		return x.RecoveryIterations
+	}
+	return 0
+}
+
+func (x *SetupNoteVaultRequest) GetRecoveryWrappedKey() string {
+	if x != nil {
+		return x.RecoveryWrappedKey
+	}
+	return ""
+}
+
+type UpdateNoteVaultRequest struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	UserId             int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Version            int32                  `protobuf:"varint,2,opt,name=version,proto3" json:"version,omitempty"`
+	KdfSalt            string                 `protobuf:"bytes,3,opt,name=kdf_salt,json=kdfSalt,proto3" json:"kdf_salt,omitempty"`
+	KdfIterations      int32                  `protobuf:"varint,4,opt,name=kdf_iterations,json=kdfIterations,proto3" json:"kdf_iterations,omitempty"`
+	WrappedKey         string                 `protobuf:"bytes,5,opt,name=wrapped_key,json=wrappedKey,proto3" json:"wrapped_key,omitempty"`
+	RecoverySalt       *string                `protobuf:"bytes,6,opt,name=recovery_salt,json=recoverySalt,proto3,oneof" json:"recovery_salt,omitempty"`
+	RecoveryIterations *int32                 `protobuf:"varint,7,opt,name=recovery_iterations,json=recoveryIterations,proto3,oneof" json:"recovery_iterations,omitempty"`
+	RecoveryWrappedKey *string                `protobuf:"bytes,8,opt,name=recovery_wrapped_key,json=recoveryWrappedKey,proto3,oneof" json:"recovery_wrapped_key,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *UpdateNoteVaultRequest) Reset() {
+	*x = UpdateNoteVaultRequest{}
+	mi := &file_tools_folio_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateNoteVaultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateNoteVaultRequest) ProtoMessage() {}
+
+func (x *UpdateNoteVaultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateNoteVaultRequest.ProtoReflect.Descriptor instead.
+func (*UpdateNoteVaultRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *UpdateNoteVaultRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *UpdateNoteVaultRequest) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+func (x *UpdateNoteVaultRequest) GetKdfSalt() string {
+	if x != nil {
+		return x.KdfSalt
+	}
+	return ""
+}
+
+func (x *UpdateNoteVaultRequest) GetKdfIterations() int32 {
+	if x != nil {
+		return x.KdfIterations
+	}
+	return 0
+}
+
+func (x *UpdateNoteVaultRequest) GetWrappedKey() string {
+	if x != nil {
+		return x.WrappedKey
+	}
+	return ""
+}
+
+func (x *UpdateNoteVaultRequest) GetRecoverySalt() string {
+	if x != nil && x.RecoverySalt != nil {
+		return *x.RecoverySalt
+	}
+	return ""
+}
+
+func (x *UpdateNoteVaultRequest) GetRecoveryIterations() int32 {
+	if x != nil && x.RecoveryIterations != nil {
+		return *x.RecoveryIterations
+	}
+	return 0
+}
+
+func (x *UpdateNoteVaultRequest) GetRecoveryWrappedKey() string {
+	if x != nil && x.RecoveryWrappedKey != nil {
+		return *x.RecoveryWrappedKey
+	}
+	return ""
+}
+
+type PublishNoteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Id            int32                  `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishNoteRequest) Reset() {
+	*x = PublishNoteRequest{}
+	mi := &file_tools_folio_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishNoteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishNoteRequest) ProtoMessage() {}
+
+func (x *PublishNoteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishNoteRequest.ProtoReflect.Descriptor instead.
+func (*PublishNoteRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *PublishNoteRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *PublishNoteRequest) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type PublishNoteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PublicId      string                 `protobuf:"bytes,1,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
+	Url           string                 `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishNoteResponse) Reset() {
+	*x = PublishNoteResponse{}
+	mi := &file_tools_folio_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishNoteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishNoteResponse) ProtoMessage() {}
+
+func (x *PublishNoteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishNoteResponse.ProtoReflect.Descriptor instead.
+func (*PublishNoteResponse) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{22}
+}
+
+func (x *PublishNoteResponse) GetPublicId() string {
+	if x != nil {
+		return x.PublicId
+	}
+	return ""
+}
+
+func (x *PublishNoteResponse) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+type UnpublishNoteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Id            int32                  `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnpublishNoteRequest) Reset() {
+	*x = UnpublishNoteRequest{}
+	mi := &file_tools_folio_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnpublishNoteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnpublishNoteRequest) ProtoMessage() {}
+
+func (x *UnpublishNoteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnpublishNoteRequest.ProtoReflect.Descriptor instead.
+func (*UnpublishNoteRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *UnpublishNoteRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *UnpublishNoteRequest) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+type PublishedNote struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	PublicId      string                 `protobuf:"bytes,2,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
+	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Folder        string                 `protobuf:"bytes,5,opt,name=folder,proto3" json:"folder,omitempty"`
+	PublishedAt   *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=published_at,json=publishedAt,proto3" json:"published_at,omitempty"`
+	Outdated      bool                   `protobuf:"varint,7,opt,name=outdated,proto3" json:"outdated,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishedNote) Reset() {
+	*x = PublishedNote{}
+	mi := &file_tools_folio_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishedNote) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishedNote) ProtoMessage() {}
+
+func (x *PublishedNote) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishedNote.ProtoReflect.Descriptor instead.
+func (*PublishedNote) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{24}
+}
+
+func (x *PublishedNote) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PublishedNote) GetPublicId() string {
+	if x != nil {
+		return x.PublicId
+	}
+	return ""
+}
+
+func (x *PublishedNote) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *PublishedNote) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PublishedNote) GetFolder() string {
+	if x != nil {
+		return x.Folder
+	}
+	return ""
+}
+
+func (x *PublishedNote) GetPublishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedAt
+	}
+	return nil
+}
+
+func (x *PublishedNote) GetOutdated() bool {
+	if x != nil {
+		return x.Outdated
+	}
+	return false
+}
+
+type ListPublishedResponse struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	PublishingEnabled bool                   `protobuf:"varint,1,opt,name=publishing_enabled,json=publishingEnabled,proto3" json:"publishing_enabled,omitempty"`
+	Notes             []*PublishedNote       `protobuf:"bytes,2,rep,name=notes,proto3" json:"notes,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListPublishedResponse) Reset() {
+	*x = ListPublishedResponse{}
+	mi := &file_tools_folio_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListPublishedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListPublishedResponse) ProtoMessage() {}
+
+func (x *ListPublishedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListPublishedResponse.ProtoReflect.Descriptor instead.
+func (*ListPublishedResponse) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ListPublishedResponse) GetPublishingEnabled() bool {
+	if x != nil {
+		return x.PublishingEnabled
+	}
+	return false
+}
+
+func (x *ListPublishedResponse) GetNotes() []*PublishedNote {
+	if x != nil {
+		return x.Notes
+	}
+	return nil
+}
+
+type TargetPublishedRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TargetUserId  int32                  `protobuf:"varint,2,opt,name=target_user_id,json=targetUserId,proto3" json:"target_user_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TargetPublishedRequest) Reset() {
+	*x = TargetPublishedRequest{}
+	mi := &file_tools_folio_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TargetPublishedRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TargetPublishedRequest) ProtoMessage() {}
+
+func (x *TargetPublishedRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TargetPublishedRequest.ProtoReflect.Descriptor instead.
+func (*TargetPublishedRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *TargetPublishedRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *TargetPublishedRequest) GetTargetUserId() int32 {
+	if x != nil {
+		return x.TargetUserId
+	}
+	return 0
+}
+
+type PublishedNoteWithOwner struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Id            int32                  `protobuf:"varint,2,opt,name=id,proto3" json:"id,omitempty"`
+	PublicId      string                 `protobuf:"bytes,3,opt,name=public_id,json=publicId,proto3" json:"public_id,omitempty"`
+	Url           string                 `protobuf:"bytes,4,opt,name=url,proto3" json:"url,omitempty"`
+	Title         string                 `protobuf:"bytes,5,opt,name=title,proto3" json:"title,omitempty"`
+	Folder        string                 `protobuf:"bytes,6,opt,name=folder,proto3" json:"folder,omitempty"`
+	PublishedAt   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=published_at,json=publishedAt,proto3" json:"published_at,omitempty"`
+	Outdated      bool                   `protobuf:"varint,8,opt,name=outdated,proto3" json:"outdated,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PublishedNoteWithOwner) Reset() {
+	*x = PublishedNoteWithOwner{}
+	mi := &file_tools_folio_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PublishedNoteWithOwner) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PublishedNoteWithOwner) ProtoMessage() {}
+
+func (x *PublishedNoteWithOwner) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PublishedNoteWithOwner.ProtoReflect.Descriptor instead.
+func (*PublishedNoteWithOwner) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *PublishedNoteWithOwner) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *PublishedNoteWithOwner) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *PublishedNoteWithOwner) GetPublicId() string {
+	if x != nil {
+		return x.PublicId
+	}
+	return ""
+}
+
+func (x *PublishedNoteWithOwner) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *PublishedNoteWithOwner) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *PublishedNoteWithOwner) GetFolder() string {
+	if x != nil {
+		return x.Folder
+	}
+	return ""
+}
+
+func (x *PublishedNoteWithOwner) GetPublishedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PublishedAt
+	}
+	return nil
+}
+
+func (x *PublishedNoteWithOwner) GetOutdated() bool {
+	if x != nil {
+		return x.Outdated
+	}
+	return false
+}
+
+type ListAllPublishedResponse struct {
+	state             protoimpl.MessageState    `protogen:"open.v1"`
+	PublishingEnabled bool                      `protobuf:"varint,1,opt,name=publishing_enabled,json=publishingEnabled,proto3" json:"publishing_enabled,omitempty"`
+	Notes             []*PublishedNoteWithOwner `protobuf:"bytes,2,rep,name=notes,proto3" json:"notes,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ListAllPublishedResponse) Reset() {
+	*x = ListAllPublishedResponse{}
+	mi := &file_tools_folio_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListAllPublishedResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListAllPublishedResponse) ProtoMessage() {}
+
+func (x *ListAllPublishedResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListAllPublishedResponse.ProtoReflect.Descriptor instead.
+func (*ListAllPublishedResponse) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ListAllPublishedResponse) GetPublishingEnabled() bool {
+	if x != nil {
+		return x.PublishingEnabled
+	}
+	return false
+}
+
+func (x *ListAllPublishedResponse) GetNotes() []*PublishedNoteWithOwner {
+	if x != nil {
+		return x.Notes
+	}
+	return nil
+}
+
+type AdminUnpublishRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	UserId        int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	TargetUserId  int32                  `protobuf:"varint,2,opt,name=target_user_id,json=targetUserId,proto3" json:"target_user_id,omitempty"`
+	Id            int32                  `protobuf:"varint,3,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AdminUnpublishRequest) Reset() {
+	*x = AdminUnpublishRequest{}
+	mi := &file_tools_folio_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AdminUnpublishRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AdminUnpublishRequest) ProtoMessage() {}
+
+func (x *AdminUnpublishRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_tools_folio_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AdminUnpublishRequest.ProtoReflect.Descriptor instead.
+func (*AdminUnpublishRequest) Descriptor() ([]byte, []int) {
+	return file_tools_folio_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *AdminUnpublishRequest) GetUserId() int32 {
+	if x != nil {
+		return x.UserId
+	}
+	return 0
+}
+
+func (x *AdminUnpublishRequest) GetTargetUserId() int32 {
+	if x != nil {
+		return x.TargetUserId
+	}
+	return 0
+}
+
+func (x *AdminUnpublishRequest) GetId() int32 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
 var File_tools_folio_proto protoreflect.FileDescriptor
 
 const file_tools_folio_proto_rawDesc = "" +
 	"\n" +
-	"\x11tools/folio.proto\x12\x05tools\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12tools/common.proto\"\xef\x01\n" +
+	"\x11tools/folio.proto\x12\x05tools\x1a\x1bbuf/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12tools/common.proto\"\xc8\x02\n" +
 	"\vNoteSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x16\n" +
 	"\x06folder\x18\x02 \x01(\tR\x06folder\x12\x14\n" +
@@ -1137,14 +2101,20 @@ const file_tools_folio_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x83\x01\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1c\n" +
+	"\tencrypted\x18\b \x01(\bR\tencrypted\x12\x1b\n" +
+	"\tpublic_id\x18\t \x01(\tR\bpublicId\x12\x1c\n" +
+	"\tpublished\x18\n" +
+	" \x01(\bR\tpublished\"\xcf\x01\n" +
 	"\tNoteQuota\x12\x1b\n" +
 	"\tmax_notes\x18\x01 \x01(\x05R\bmaxNotes\x12\x1b\n" +
 	"\tmax_bytes\x18\x02 \x01(\x05R\bmaxBytes\x12\x1d\n" +
 	"\n" +
 	"used_notes\x18\x03 \x01(\x05R\tusedNotes\x12\x1d\n" +
 	"\n" +
-	"used_bytes\x18\x04 \x01(\x05R\tusedBytes\"e\n" +
+	"used_bytes\x18\x04 \x01(\x05R\tusedBytes\x12#\n" +
+	"\rmax_published\x18\x05 \x01(\x05R\fmaxPublished\x12%\n" +
+	"\x0eused_published\x18\x06 \x01(\x05R\rusedPublished\"e\n" +
 	"\x11ListNotesResponse\x12(\n" +
 	"\x05notes\x18\x01 \x03(\v2\x12.tools.NoteSummaryR\x05notes\x12&\n" +
 	"\x05quota\x18\x02 \x01(\v2\x10.tools.NoteQuotaR\x05quota\"\xbe\x01\n" +
@@ -1153,26 +2123,29 @@ const file_tools_folio_proto_rawDesc = "" +
 	"\feditor_label\x18\x02 \x01(\tR\veditorLabel\x127\n" +
 	"\tlocked_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\blockedAt\x129\n" +
 	"\n" +
-	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\x81\x01\n" +
+	"expires_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\x9f\x01\n" +
 	"\x04Note\x12,\n" +
 	"\asummary\x18\x01 \x01(\v2\x12.tools.NoteSummaryR\asummary\x12\x18\n" +
 	"\acontent\x18\x02 \x01(\tR\acontent\x12(\n" +
-	"\x04lock\x18\x03 \x01(\v2\x0f.tools.NoteLockH\x00R\x04lock\x88\x01\x01B\a\n" +
+	"\x04lock\x18\x03 \x01(\v2\x0f.tools.NoteLockH\x00R\x04lock\x88\x01\x01\x12\x1c\n" +
+	"\tencrypted\x18\x04 \x01(\bR\tencryptedB\a\n" +
 	"\x05_lock\"K\n" +
 	"\x0eGetNoteRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
-	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"\xed\x01\n" +
+	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"\x8b\x02\n" +
 	"\x11CreateNoteRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12_\n" +
 	"\x06folder\x18\x02 \x01(\tBG\xbaHDrB\x18\xff\x012=^$|^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$R\x06folder\x120\n" +
 	"\x05title\x18\x03 \x01(\tB\x1a\xbaH\x17r\x15\x10\x01\x18x2\x0f^[^/\\\\\\p{Cc}]+$R\x05title\x12#\n" +
-	"\acontent\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\"\x90\x02\n" +
+	"\acontent\x18\x04 \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\x12\x1c\n" +
+	"\tencrypted\x18\x05 \x01(\bR\tencrypted\"\xae\x02\n" +
 	"\x0fSaveNoteRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12z\n" +
 	"\teditor_id\x18\x03 \x01(\tB]\xbaHZrX2V^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$R\beditorId\x12!\n" +
 	"\aversion\x18\x04 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\aversion\x12#\n" +
-	"\acontent\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\"\xf0\x02\n" +
+	"\acontent\x18\x05 \x01(\tB\t\xbaH\x06r\x04(\x80\x80@R\acontent\x12\x1c\n" +
+	"\tencrypted\x18\x06 \x01(\bR\tencrypted\"\xf0\x02\n" +
 	"\x11RenameNoteRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12_\n" +
@@ -1211,13 +2184,91 @@ const file_tools_folio_proto_rawDesc = "" +
 	"\teditor_id\x18\x03 \x01(\tB]\xbaHZrX2V^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$R\beditorId\"e\n" +
 	"\x12TargetQuotaRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
-	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\"\xbe\x01\n" +
+	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\"\x86\x02\n" +
 	"\x13SetNoteQuotaRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
 	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\x12(\n" +
 	"\tmax_notes\x18\x03 \x01(\x05B\v\xbaH\b\x1a\x06\x18\xa0\x8d\x06(\x01R\bmaxNotes\x12,\n" +
 	"\tmax_bytes\x18\x04 \x01(\x05B\x0f\xbaH\f\x1a\n" +
-	"\x18\xff\xff\xff\xff\a(\x80\x80@R\bmaxBytes2\xe4\x05\n" +
+	"\x18\xff\xff\xff\xff\a(\x80\x80@R\bmaxBytes\x124\n" +
+	"\rmax_published\x18\x05 \x01(\x05B\n" +
+	"\xbaH\a\x1a\x05\x18\xe8\a(\x00H\x00R\fmaxPublished\x88\x01\x01B\x10\n" +
+	"\x0e_max_published\"\x90\x02\n" +
+	"\tNoteVault\x12\x19\n" +
+	"\bkdf_salt\x18\x01 \x01(\tR\akdfSalt\x12%\n" +
+	"\x0ekdf_iterations\x18\x02 \x01(\x05R\rkdfIterations\x12\x1f\n" +
+	"\vwrapped_key\x18\x03 \x01(\tR\n" +
+	"wrappedKey\x12#\n" +
+	"\rrecovery_salt\x18\x04 \x01(\tR\frecoverySalt\x12/\n" +
+	"\x13recovery_iterations\x18\x05 \x01(\x05R\x12recoveryIterations\x120\n" +
+	"\x14recovery_wrapped_key\x18\x06 \x01(\tR\x12recoveryWrappedKey\x12\x18\n" +
+	"\aversion\x18\a \x01(\x05R\aversion\"M\n" +
+	"\x14GetNoteVaultResponse\x12+\n" +
+	"\x05vault\x18\x01 \x01(\v2\x10.tools.NoteVaultH\x00R\x05vault\x88\x01\x01B\b\n" +
+	"\x06_vault\"\xbb\x03\n" +
+	"\x15SetupNoteVaultRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x125\n" +
+	"\bkdf_salt\x18\x02 \x01(\tB\x1a\xbaH\x17r\x152\x13^[A-Za-z0-9_-]{22}$R\akdfSalt\x125\n" +
+	"\x0ekdf_iterations\x18\x03 \x01(\x05B\x0e\xbaH\v\x1a\t\x18\x80\xad\xe2\x04(\xa0\x8d\x06R\rkdfIterations\x12?\n" +
+	"\vwrapped_key\x18\x04 \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{40,128}$R\n" +
+	"wrappedKey\x12?\n" +
+	"\rrecovery_salt\x18\x05 \x01(\tB\x1a\xbaH\x17r\x152\x13^[A-Za-z0-9_-]{22}$R\frecoverySalt\x12>\n" +
+	"\x13recovery_iterations\x18\x06 \x01(\x05B\r\xbaH\n" +
+	"\x1a\b\x18\x80\xad\xe2\x04(\x90NR\x12recoveryIterations\x12P\n" +
+	"\x14recovery_wrapped_key\x18\a \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{40,128}$R\x12recoveryWrappedKey\"\xb1\x04\n" +
+	"\x16UpdateNoteVaultRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12!\n" +
+	"\aversion\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\aversion\x125\n" +
+	"\bkdf_salt\x18\x03 \x01(\tB\x1a\xbaH\x17r\x152\x13^[A-Za-z0-9_-]{22}$R\akdfSalt\x125\n" +
+	"\x0ekdf_iterations\x18\x04 \x01(\x05B\x0e\xbaH\v\x1a\t\x18\x80\xad\xe2\x04(\xa0\x8d\x06R\rkdfIterations\x12?\n" +
+	"\vwrapped_key\x18\x05 \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{40,128}$R\n" +
+	"wrappedKey\x12D\n" +
+	"\rrecovery_salt\x18\x06 \x01(\tB\x1a\xbaH\x17r\x152\x13^[A-Za-z0-9_-]{22}$H\x00R\frecoverySalt\x88\x01\x01\x12C\n" +
+	"\x13recovery_iterations\x18\a \x01(\x05B\r\xbaH\n" +
+	"\x1a\b\x18\x80\xad\xe2\x04(\x90NH\x01R\x12recoveryIterations\x88\x01\x01\x12U\n" +
+	"\x14recovery_wrapped_key\x18\b \x01(\tB\x1e\xbaH\x1br\x192\x17^[A-Za-z0-9_-]{40,128}$H\x02R\x12recoveryWrappedKey\x88\x01\x01B\x10\n" +
+	"\x0e_recovery_saltB\x16\n" +
+	"\x14_recovery_iterationsB\x17\n" +
+	"\x15_recovery_wrapped_key\"O\n" +
+	"\x12PublishNoteRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
+	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"D\n" +
+	"\x13PublishNoteResponse\x12\x1b\n" +
+	"\tpublic_id\x18\x01 \x01(\tR\bpublicId\x12\x10\n" +
+	"\x03url\x18\x02 \x01(\tR\x03url\"Q\n" +
+	"\x14UnpublishNoteRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
+	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\"\xd7\x01\n" +
+	"\rPublishedNote\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x1b\n" +
+	"\tpublic_id\x18\x02 \x01(\tR\bpublicId\x12\x10\n" +
+	"\x03url\x18\x03 \x01(\tR\x03url\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12\x16\n" +
+	"\x06folder\x18\x05 \x01(\tR\x06folder\x12=\n" +
+	"\fpublished_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\vpublishedAt\x12\x1a\n" +
+	"\boutdated\x18\a \x01(\bR\boutdated\"r\n" +
+	"\x15ListPublishedResponse\x12-\n" +
+	"\x12publishing_enabled\x18\x01 \x01(\bR\x11publishingEnabled\x12*\n" +
+	"\x05notes\x18\x02 \x03(\v2\x14.tools.PublishedNoteR\x05notes\"i\n" +
+	"\x16TargetPublishedRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
+	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\"\xf9\x01\n" +
+	"\x16PublishedNoteWithOwner\x12\x17\n" +
+	"\auser_id\x18\x01 \x01(\x05R\x06userId\x12\x0e\n" +
+	"\x02id\x18\x02 \x01(\x05R\x02id\x12\x1b\n" +
+	"\tpublic_id\x18\x03 \x01(\tR\bpublicId\x12\x10\n" +
+	"\x03url\x18\x04 \x01(\tR\x03url\x12\x14\n" +
+	"\x05title\x18\x05 \x01(\tR\x05title\x12\x16\n" +
+	"\x06folder\x18\x06 \x01(\tR\x06folder\x12=\n" +
+	"\fpublished_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\vpublishedAt\x12\x1a\n" +
+	"\boutdated\x18\b \x01(\bR\boutdated\"~\n" +
+	"\x18ListAllPublishedResponse\x12-\n" +
+	"\x12publishing_enabled\x18\x01 \x01(\bR\x11publishingEnabled\x123\n" +
+	"\x05notes\x18\x02 \x03(\v2\x1d.tools.PublishedNoteWithOwnerR\x05notes\"\x81\x01\n" +
+	"\x15AdminUnpublishRequest\x12 \n" +
+	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12-\n" +
+	"\x0etarget_user_id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\ftargetUserId\x12\x17\n" +
+	"\x02id\x18\x03 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id2\xb4\v\n" +
 	"\fFolioService\x12;\n" +
 	"\tListNotes\x12\x14.tools.SimpleRequest\x1a\x18.tools.ListNotesResponse\x12-\n" +
 	"\aGetNote\x12\x15.tools.GetNoteRequest\x1a\v.tools.Note\x12:\n" +
@@ -1234,7 +2285,17 @@ const file_tools_folio_proto_rawDesc = "" +
 	"\bLockNote\x12\x16.tools.LockNoteRequest\x1a\x17.tools.LockNoteResponse\x12?\n" +
 	"\vReleaseNote\x12\x19.tools.ReleaseNoteRequest\x1a\x15.tools.SimpleResponse\x12;\n" +
 	"\fGetNoteQuota\x12\x19.tools.TargetQuotaRequest\x1a\x10.tools.NoteQuota\x12<\n" +
-	"\fSetNoteQuota\x12\x1a.tools.SetNoteQuotaRequest\x1a\x10.tools.NoteQuotaB8Z6github.com/Aditya-0011/common/contracts/go/tools;toolsb\x06proto3"
+	"\fSetNoteQuota\x12\x1a.tools.SetNoteQuotaRequest\x1a\x10.tools.NoteQuota\x12A\n" +
+	"\fGetNoteVault\x12\x14.tools.SimpleRequest\x1a\x1b.tools.GetNoteVaultResponse\x12E\n" +
+	"\x0eSetupNoteVault\x12\x1c.tools.SetupNoteVaultRequest\x1a\x15.tools.SimpleResponse\x12G\n" +
+	"\x0fUpdateNoteVault\x12\x1d.tools.UpdateNoteVaultRequest\x1a\x15.tools.SimpleResponse\x12=\n" +
+	"\x0eResetNoteVault\x12\x14.tools.SimpleRequest\x1a\x15.tools.SimpleResponse\x12D\n" +
+	"\vPublishNote\x12\x19.tools.PublishNoteRequest\x1a\x1a.tools.PublishNoteResponse\x12C\n" +
+	"\rUnpublishNote\x12\x1b.tools.UnpublishNoteRequest\x1a\x15.tools.SimpleResponse\x12C\n" +
+	"\rListPublished\x12\x14.tools.SimpleRequest\x1a\x1c.tools.ListPublishedResponse\x12Q\n" +
+	"\x12AdminListPublished\x12\x1d.tools.TargetPublishedRequest\x1a\x1c.tools.ListPublishedResponse\x12N\n" +
+	"\x15AdminListAllPublished\x12\x14.tools.SimpleRequest\x1a\x1f.tools.ListAllPublishedResponse\x12I\n" +
+	"\x12AdminUnpublishNote\x12\x1c.tools.AdminUnpublishRequest\x1a\x15.tools.SimpleResponseB8Z6github.com/Aditya-0011/common/contracts/go/tools;toolsb\x06proto3"
 
 var (
 	file_tools_folio_proto_rawDescOnce sync.Once
@@ -1248,68 +2309,106 @@ func file_tools_folio_proto_rawDescGZIP() []byte {
 	return file_tools_folio_proto_rawDescData
 }
 
-var file_tools_folio_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_tools_folio_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_tools_folio_proto_goTypes = []any{
-	(*NoteSummary)(nil),           // 0: tools.NoteSummary
-	(*NoteQuota)(nil),             // 1: tools.NoteQuota
-	(*ListNotesResponse)(nil),     // 2: tools.ListNotesResponse
-	(*NoteLock)(nil),              // 3: tools.NoteLock
-	(*Note)(nil),                  // 4: tools.Note
-	(*GetNoteRequest)(nil),        // 5: tools.GetNoteRequest
-	(*CreateNoteRequest)(nil),     // 6: tools.CreateNoteRequest
-	(*SaveNoteRequest)(nil),       // 7: tools.SaveNoteRequest
-	(*RenameNoteRequest)(nil),     // 8: tools.RenameNoteRequest
-	(*DeleteNoteRequest)(nil),     // 9: tools.DeleteNoteRequest
-	(*MoveFolderRequest)(nil),     // 10: tools.MoveFolderRequest
-	(*DeleteFolderRequest)(nil),   // 11: tools.DeleteFolderRequest
-	(*LockNoteRequest)(nil),       // 12: tools.LockNoteRequest
-	(*LockNoteResponse)(nil),      // 13: tools.LockNoteResponse
-	(*ReleaseNoteRequest)(nil),    // 14: tools.ReleaseNoteRequest
-	(*TargetQuotaRequest)(nil),    // 15: tools.TargetQuotaRequest
-	(*SetNoteQuotaRequest)(nil),   // 16: tools.SetNoteQuotaRequest
-	(*timestamppb.Timestamp)(nil), // 17: google.protobuf.Timestamp
-	(*SimpleRequest)(nil),         // 18: tools.SimpleRequest
-	(*SimpleResponse)(nil),        // 19: tools.SimpleResponse
+	(*NoteSummary)(nil),              // 0: tools.NoteSummary
+	(*NoteQuota)(nil),                // 1: tools.NoteQuota
+	(*ListNotesResponse)(nil),        // 2: tools.ListNotesResponse
+	(*NoteLock)(nil),                 // 3: tools.NoteLock
+	(*Note)(nil),                     // 4: tools.Note
+	(*GetNoteRequest)(nil),           // 5: tools.GetNoteRequest
+	(*CreateNoteRequest)(nil),        // 6: tools.CreateNoteRequest
+	(*SaveNoteRequest)(nil),          // 7: tools.SaveNoteRequest
+	(*RenameNoteRequest)(nil),        // 8: tools.RenameNoteRequest
+	(*DeleteNoteRequest)(nil),        // 9: tools.DeleteNoteRequest
+	(*MoveFolderRequest)(nil),        // 10: tools.MoveFolderRequest
+	(*DeleteFolderRequest)(nil),      // 11: tools.DeleteFolderRequest
+	(*LockNoteRequest)(nil),          // 12: tools.LockNoteRequest
+	(*LockNoteResponse)(nil),         // 13: tools.LockNoteResponse
+	(*ReleaseNoteRequest)(nil),       // 14: tools.ReleaseNoteRequest
+	(*TargetQuotaRequest)(nil),       // 15: tools.TargetQuotaRequest
+	(*SetNoteQuotaRequest)(nil),      // 16: tools.SetNoteQuotaRequest
+	(*NoteVault)(nil),                // 17: tools.NoteVault
+	(*GetNoteVaultResponse)(nil),     // 18: tools.GetNoteVaultResponse
+	(*SetupNoteVaultRequest)(nil),    // 19: tools.SetupNoteVaultRequest
+	(*UpdateNoteVaultRequest)(nil),   // 20: tools.UpdateNoteVaultRequest
+	(*PublishNoteRequest)(nil),       // 21: tools.PublishNoteRequest
+	(*PublishNoteResponse)(nil),      // 22: tools.PublishNoteResponse
+	(*UnpublishNoteRequest)(nil),     // 23: tools.UnpublishNoteRequest
+	(*PublishedNote)(nil),            // 24: tools.PublishedNote
+	(*ListPublishedResponse)(nil),    // 25: tools.ListPublishedResponse
+	(*TargetPublishedRequest)(nil),   // 26: tools.TargetPublishedRequest
+	(*PublishedNoteWithOwner)(nil),   // 27: tools.PublishedNoteWithOwner
+	(*ListAllPublishedResponse)(nil), // 28: tools.ListAllPublishedResponse
+	(*AdminUnpublishRequest)(nil),    // 29: tools.AdminUnpublishRequest
+	(*timestamppb.Timestamp)(nil),    // 30: google.protobuf.Timestamp
+	(*SimpleRequest)(nil),            // 31: tools.SimpleRequest
+	(*SimpleResponse)(nil),           // 32: tools.SimpleResponse
 }
 var file_tools_folio_proto_depIdxs = []int32{
-	17, // 0: tools.NoteSummary.created_at:type_name -> google.protobuf.Timestamp
-	17, // 1: tools.NoteSummary.updated_at:type_name -> google.protobuf.Timestamp
+	30, // 0: tools.NoteSummary.created_at:type_name -> google.protobuf.Timestamp
+	30, // 1: tools.NoteSummary.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: tools.ListNotesResponse.notes:type_name -> tools.NoteSummary
 	1,  // 3: tools.ListNotesResponse.quota:type_name -> tools.NoteQuota
-	17, // 4: tools.NoteLock.locked_at:type_name -> google.protobuf.Timestamp
-	17, // 5: tools.NoteLock.expires_at:type_name -> google.protobuf.Timestamp
+	30, // 4: tools.NoteLock.locked_at:type_name -> google.protobuf.Timestamp
+	30, // 5: tools.NoteLock.expires_at:type_name -> google.protobuf.Timestamp
 	0,  // 6: tools.Note.summary:type_name -> tools.NoteSummary
 	3,  // 7: tools.Note.lock:type_name -> tools.NoteLock
 	3,  // 8: tools.LockNoteResponse.lock:type_name -> tools.NoteLock
-	18, // 9: tools.FolioService.ListNotes:input_type -> tools.SimpleRequest
-	5,  // 10: tools.FolioService.GetNote:input_type -> tools.GetNoteRequest
-	6,  // 11: tools.FolioService.CreateNote:input_type -> tools.CreateNoteRequest
-	7,  // 12: tools.FolioService.SaveNote:input_type -> tools.SaveNoteRequest
-	8,  // 13: tools.FolioService.RenameNote:input_type -> tools.RenameNoteRequest
-	9,  // 14: tools.FolioService.DeleteNote:input_type -> tools.DeleteNoteRequest
-	10, // 15: tools.FolioService.MoveFolder:input_type -> tools.MoveFolderRequest
-	11, // 16: tools.FolioService.DeleteFolder:input_type -> tools.DeleteFolderRequest
-	12, // 17: tools.FolioService.LockNote:input_type -> tools.LockNoteRequest
-	14, // 18: tools.FolioService.ReleaseNote:input_type -> tools.ReleaseNoteRequest
-	15, // 19: tools.FolioService.GetNoteQuota:input_type -> tools.TargetQuotaRequest
-	16, // 20: tools.FolioService.SetNoteQuota:input_type -> tools.SetNoteQuotaRequest
-	2,  // 21: tools.FolioService.ListNotes:output_type -> tools.ListNotesResponse
-	4,  // 22: tools.FolioService.GetNote:output_type -> tools.Note
-	0,  // 23: tools.FolioService.CreateNote:output_type -> tools.NoteSummary
-	0,  // 24: tools.FolioService.SaveNote:output_type -> tools.NoteSummary
-	0,  // 25: tools.FolioService.RenameNote:output_type -> tools.NoteSummary
-	19, // 26: tools.FolioService.DeleteNote:output_type -> tools.SimpleResponse
-	19, // 27: tools.FolioService.MoveFolder:output_type -> tools.SimpleResponse
-	19, // 28: tools.FolioService.DeleteFolder:output_type -> tools.SimpleResponse
-	13, // 29: tools.FolioService.LockNote:output_type -> tools.LockNoteResponse
-	19, // 30: tools.FolioService.ReleaseNote:output_type -> tools.SimpleResponse
-	1,  // 31: tools.FolioService.GetNoteQuota:output_type -> tools.NoteQuota
-	1,  // 32: tools.FolioService.SetNoteQuota:output_type -> tools.NoteQuota
-	21, // [21:33] is the sub-list for method output_type
-	9,  // [9:21] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	17, // 9: tools.GetNoteVaultResponse.vault:type_name -> tools.NoteVault
+	30, // 10: tools.PublishedNote.published_at:type_name -> google.protobuf.Timestamp
+	24, // 11: tools.ListPublishedResponse.notes:type_name -> tools.PublishedNote
+	30, // 12: tools.PublishedNoteWithOwner.published_at:type_name -> google.protobuf.Timestamp
+	27, // 13: tools.ListAllPublishedResponse.notes:type_name -> tools.PublishedNoteWithOwner
+	31, // 14: tools.FolioService.ListNotes:input_type -> tools.SimpleRequest
+	5,  // 15: tools.FolioService.GetNote:input_type -> tools.GetNoteRequest
+	6,  // 16: tools.FolioService.CreateNote:input_type -> tools.CreateNoteRequest
+	7,  // 17: tools.FolioService.SaveNote:input_type -> tools.SaveNoteRequest
+	8,  // 18: tools.FolioService.RenameNote:input_type -> tools.RenameNoteRequest
+	9,  // 19: tools.FolioService.DeleteNote:input_type -> tools.DeleteNoteRequest
+	10, // 20: tools.FolioService.MoveFolder:input_type -> tools.MoveFolderRequest
+	11, // 21: tools.FolioService.DeleteFolder:input_type -> tools.DeleteFolderRequest
+	12, // 22: tools.FolioService.LockNote:input_type -> tools.LockNoteRequest
+	14, // 23: tools.FolioService.ReleaseNote:input_type -> tools.ReleaseNoteRequest
+	15, // 24: tools.FolioService.GetNoteQuota:input_type -> tools.TargetQuotaRequest
+	16, // 25: tools.FolioService.SetNoteQuota:input_type -> tools.SetNoteQuotaRequest
+	31, // 26: tools.FolioService.GetNoteVault:input_type -> tools.SimpleRequest
+	19, // 27: tools.FolioService.SetupNoteVault:input_type -> tools.SetupNoteVaultRequest
+	20, // 28: tools.FolioService.UpdateNoteVault:input_type -> tools.UpdateNoteVaultRequest
+	31, // 29: tools.FolioService.ResetNoteVault:input_type -> tools.SimpleRequest
+	21, // 30: tools.FolioService.PublishNote:input_type -> tools.PublishNoteRequest
+	23, // 31: tools.FolioService.UnpublishNote:input_type -> tools.UnpublishNoteRequest
+	31, // 32: tools.FolioService.ListPublished:input_type -> tools.SimpleRequest
+	26, // 33: tools.FolioService.AdminListPublished:input_type -> tools.TargetPublishedRequest
+	31, // 34: tools.FolioService.AdminListAllPublished:input_type -> tools.SimpleRequest
+	29, // 35: tools.FolioService.AdminUnpublishNote:input_type -> tools.AdminUnpublishRequest
+	2,  // 36: tools.FolioService.ListNotes:output_type -> tools.ListNotesResponse
+	4,  // 37: tools.FolioService.GetNote:output_type -> tools.Note
+	0,  // 38: tools.FolioService.CreateNote:output_type -> tools.NoteSummary
+	0,  // 39: tools.FolioService.SaveNote:output_type -> tools.NoteSummary
+	0,  // 40: tools.FolioService.RenameNote:output_type -> tools.NoteSummary
+	32, // 41: tools.FolioService.DeleteNote:output_type -> tools.SimpleResponse
+	32, // 42: tools.FolioService.MoveFolder:output_type -> tools.SimpleResponse
+	32, // 43: tools.FolioService.DeleteFolder:output_type -> tools.SimpleResponse
+	13, // 44: tools.FolioService.LockNote:output_type -> tools.LockNoteResponse
+	32, // 45: tools.FolioService.ReleaseNote:output_type -> tools.SimpleResponse
+	1,  // 46: tools.FolioService.GetNoteQuota:output_type -> tools.NoteQuota
+	1,  // 47: tools.FolioService.SetNoteQuota:output_type -> tools.NoteQuota
+	18, // 48: tools.FolioService.GetNoteVault:output_type -> tools.GetNoteVaultResponse
+	32, // 49: tools.FolioService.SetupNoteVault:output_type -> tools.SimpleResponse
+	32, // 50: tools.FolioService.UpdateNoteVault:output_type -> tools.SimpleResponse
+	32, // 51: tools.FolioService.ResetNoteVault:output_type -> tools.SimpleResponse
+	22, // 52: tools.FolioService.PublishNote:output_type -> tools.PublishNoteResponse
+	32, // 53: tools.FolioService.UnpublishNote:output_type -> tools.SimpleResponse
+	25, // 54: tools.FolioService.ListPublished:output_type -> tools.ListPublishedResponse
+	25, // 55: tools.FolioService.AdminListPublished:output_type -> tools.ListPublishedResponse
+	28, // 56: tools.FolioService.AdminListAllPublished:output_type -> tools.ListAllPublishedResponse
+	32, // 57: tools.FolioService.AdminUnpublishNote:output_type -> tools.SimpleResponse
+	36, // [36:58] is the sub-list for method output_type
+	14, // [14:36] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_tools_folio_proto_init() }
@@ -1321,13 +2420,16 @@ func file_tools_folio_proto_init() {
 	file_tools_folio_proto_msgTypes[4].OneofWrappers = []any{}
 	file_tools_folio_proto_msgTypes[8].OneofWrappers = []any{}
 	file_tools_folio_proto_msgTypes[9].OneofWrappers = []any{}
+	file_tools_folio_proto_msgTypes[16].OneofWrappers = []any{}
+	file_tools_folio_proto_msgTypes[18].OneofWrappers = []any{}
+	file_tools_folio_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_tools_folio_proto_rawDesc), len(file_tools_folio_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   17,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

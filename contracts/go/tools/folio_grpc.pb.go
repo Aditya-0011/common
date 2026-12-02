@@ -19,18 +19,28 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	FolioService_ListNotes_FullMethodName    = "/tools.FolioService/ListNotes"
-	FolioService_GetNote_FullMethodName      = "/tools.FolioService/GetNote"
-	FolioService_CreateNote_FullMethodName   = "/tools.FolioService/CreateNote"
-	FolioService_SaveNote_FullMethodName     = "/tools.FolioService/SaveNote"
-	FolioService_RenameNote_FullMethodName   = "/tools.FolioService/RenameNote"
-	FolioService_DeleteNote_FullMethodName   = "/tools.FolioService/DeleteNote"
-	FolioService_MoveFolder_FullMethodName   = "/tools.FolioService/MoveFolder"
-	FolioService_DeleteFolder_FullMethodName = "/tools.FolioService/DeleteFolder"
-	FolioService_LockNote_FullMethodName     = "/tools.FolioService/LockNote"
-	FolioService_ReleaseNote_FullMethodName  = "/tools.FolioService/ReleaseNote"
-	FolioService_GetNoteQuota_FullMethodName = "/tools.FolioService/GetNoteQuota"
-	FolioService_SetNoteQuota_FullMethodName = "/tools.FolioService/SetNoteQuota"
+	FolioService_ListNotes_FullMethodName             = "/tools.FolioService/ListNotes"
+	FolioService_GetNote_FullMethodName               = "/tools.FolioService/GetNote"
+	FolioService_CreateNote_FullMethodName            = "/tools.FolioService/CreateNote"
+	FolioService_SaveNote_FullMethodName              = "/tools.FolioService/SaveNote"
+	FolioService_RenameNote_FullMethodName            = "/tools.FolioService/RenameNote"
+	FolioService_DeleteNote_FullMethodName            = "/tools.FolioService/DeleteNote"
+	FolioService_MoveFolder_FullMethodName            = "/tools.FolioService/MoveFolder"
+	FolioService_DeleteFolder_FullMethodName          = "/tools.FolioService/DeleteFolder"
+	FolioService_LockNote_FullMethodName              = "/tools.FolioService/LockNote"
+	FolioService_ReleaseNote_FullMethodName           = "/tools.FolioService/ReleaseNote"
+	FolioService_GetNoteQuota_FullMethodName          = "/tools.FolioService/GetNoteQuota"
+	FolioService_SetNoteQuota_FullMethodName          = "/tools.FolioService/SetNoteQuota"
+	FolioService_GetNoteVault_FullMethodName          = "/tools.FolioService/GetNoteVault"
+	FolioService_SetupNoteVault_FullMethodName        = "/tools.FolioService/SetupNoteVault"
+	FolioService_UpdateNoteVault_FullMethodName       = "/tools.FolioService/UpdateNoteVault"
+	FolioService_ResetNoteVault_FullMethodName        = "/tools.FolioService/ResetNoteVault"
+	FolioService_PublishNote_FullMethodName           = "/tools.FolioService/PublishNote"
+	FolioService_UnpublishNote_FullMethodName         = "/tools.FolioService/UnpublishNote"
+	FolioService_ListPublished_FullMethodName         = "/tools.FolioService/ListPublished"
+	FolioService_AdminListPublished_FullMethodName    = "/tools.FolioService/AdminListPublished"
+	FolioService_AdminListAllPublished_FullMethodName = "/tools.FolioService/AdminListAllPublished"
+	FolioService_AdminUnpublishNote_FullMethodName    = "/tools.FolioService/AdminUnpublishNote"
 )
 
 // FolioServiceClient is the client API for FolioService service.
@@ -49,6 +59,16 @@ type FolioServiceClient interface {
 	ReleaseNote(ctx context.Context, in *ReleaseNoteRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
 	GetNoteQuota(ctx context.Context, in *TargetQuotaRequest, opts ...grpc.CallOption) (*NoteQuota, error)
 	SetNoteQuota(ctx context.Context, in *SetNoteQuotaRequest, opts ...grpc.CallOption) (*NoteQuota, error)
+	GetNoteVault(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*GetNoteVaultResponse, error)
+	SetupNoteVault(ctx context.Context, in *SetupNoteVaultRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	UpdateNoteVault(ctx context.Context, in *UpdateNoteVaultRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	ResetNoteVault(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	PublishNote(ctx context.Context, in *PublishNoteRequest, opts ...grpc.CallOption) (*PublishNoteResponse, error)
+	UnpublishNote(ctx context.Context, in *UnpublishNoteRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	ListPublished(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*ListPublishedResponse, error)
+	AdminListPublished(ctx context.Context, in *TargetPublishedRequest, opts ...grpc.CallOption) (*ListPublishedResponse, error)
+	AdminListAllPublished(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*ListAllPublishedResponse, error)
+	AdminUnpublishNote(ctx context.Context, in *AdminUnpublishRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
 }
 
 type folioServiceClient struct {
@@ -179,6 +199,106 @@ func (c *folioServiceClient) SetNoteQuota(ctx context.Context, in *SetNoteQuotaR
 	return out, nil
 }
 
+func (c *folioServiceClient) GetNoteVault(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*GetNoteVaultResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetNoteVaultResponse)
+	err := c.cc.Invoke(ctx, FolioService_GetNoteVault_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) SetupNoteVault(ctx context.Context, in *SetupNoteVaultRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, FolioService_SetupNoteVault_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) UpdateNoteVault(ctx context.Context, in *UpdateNoteVaultRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, FolioService_UpdateNoteVault_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) ResetNoteVault(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, FolioService_ResetNoteVault_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) PublishNote(ctx context.Context, in *PublishNoteRequest, opts ...grpc.CallOption) (*PublishNoteResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(PublishNoteResponse)
+	err := c.cc.Invoke(ctx, FolioService_PublishNote_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) UnpublishNote(ctx context.Context, in *UnpublishNoteRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, FolioService_UnpublishNote_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) ListPublished(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*ListPublishedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPublishedResponse)
+	err := c.cc.Invoke(ctx, FolioService_ListPublished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) AdminListPublished(ctx context.Context, in *TargetPublishedRequest, opts ...grpc.CallOption) (*ListPublishedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListPublishedResponse)
+	err := c.cc.Invoke(ctx, FolioService_AdminListPublished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) AdminListAllPublished(ctx context.Context, in *SimpleRequest, opts ...grpc.CallOption) (*ListAllPublishedResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListAllPublishedResponse)
+	err := c.cc.Invoke(ctx, FolioService_AdminListAllPublished_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *folioServiceClient) AdminUnpublishNote(ctx context.Context, in *AdminUnpublishRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, FolioService_AdminUnpublishNote_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // FolioServiceServer is the server API for FolioService service.
 // All implementations must embed UnimplementedFolioServiceServer
 // for forward compatibility.
@@ -195,6 +315,16 @@ type FolioServiceServer interface {
 	ReleaseNote(context.Context, *ReleaseNoteRequest) (*SimpleResponse, error)
 	GetNoteQuota(context.Context, *TargetQuotaRequest) (*NoteQuota, error)
 	SetNoteQuota(context.Context, *SetNoteQuotaRequest) (*NoteQuota, error)
+	GetNoteVault(context.Context, *SimpleRequest) (*GetNoteVaultResponse, error)
+	SetupNoteVault(context.Context, *SetupNoteVaultRequest) (*SimpleResponse, error)
+	UpdateNoteVault(context.Context, *UpdateNoteVaultRequest) (*SimpleResponse, error)
+	ResetNoteVault(context.Context, *SimpleRequest) (*SimpleResponse, error)
+	PublishNote(context.Context, *PublishNoteRequest) (*PublishNoteResponse, error)
+	UnpublishNote(context.Context, *UnpublishNoteRequest) (*SimpleResponse, error)
+	ListPublished(context.Context, *SimpleRequest) (*ListPublishedResponse, error)
+	AdminListPublished(context.Context, *TargetPublishedRequest) (*ListPublishedResponse, error)
+	AdminListAllPublished(context.Context, *SimpleRequest) (*ListAllPublishedResponse, error)
+	AdminUnpublishNote(context.Context, *AdminUnpublishRequest) (*SimpleResponse, error)
 	mustEmbedUnimplementedFolioServiceServer()
 }
 
@@ -240,6 +370,36 @@ func (UnimplementedFolioServiceServer) GetNoteQuota(context.Context, *TargetQuot
 }
 func (UnimplementedFolioServiceServer) SetNoteQuota(context.Context, *SetNoteQuotaRequest) (*NoteQuota, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetNoteQuota not implemented")
+}
+func (UnimplementedFolioServiceServer) GetNoteVault(context.Context, *SimpleRequest) (*GetNoteVaultResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetNoteVault not implemented")
+}
+func (UnimplementedFolioServiceServer) SetupNoteVault(context.Context, *SetupNoteVaultRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetupNoteVault not implemented")
+}
+func (UnimplementedFolioServiceServer) UpdateNoteVault(context.Context, *UpdateNoteVaultRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateNoteVault not implemented")
+}
+func (UnimplementedFolioServiceServer) ResetNoteVault(context.Context, *SimpleRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ResetNoteVault not implemented")
+}
+func (UnimplementedFolioServiceServer) PublishNote(context.Context, *PublishNoteRequest) (*PublishNoteResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method PublishNote not implemented")
+}
+func (UnimplementedFolioServiceServer) UnpublishNote(context.Context, *UnpublishNoteRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UnpublishNote not implemented")
+}
+func (UnimplementedFolioServiceServer) ListPublished(context.Context, *SimpleRequest) (*ListPublishedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListPublished not implemented")
+}
+func (UnimplementedFolioServiceServer) AdminListPublished(context.Context, *TargetPublishedRequest) (*ListPublishedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AdminListPublished not implemented")
+}
+func (UnimplementedFolioServiceServer) AdminListAllPublished(context.Context, *SimpleRequest) (*ListAllPublishedResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AdminListAllPublished not implemented")
+}
+func (UnimplementedFolioServiceServer) AdminUnpublishNote(context.Context, *AdminUnpublishRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AdminUnpublishNote not implemented")
 }
 func (UnimplementedFolioServiceServer) mustEmbedUnimplementedFolioServiceServer() {}
 func (UnimplementedFolioServiceServer) testEmbeddedByValue()                      {}
@@ -478,6 +638,186 @@ func _FolioService_SetNoteQuota_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _FolioService_GetNoteVault_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SimpleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).GetNoteVault(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_GetNoteVault_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).GetNoteVault(ctx, req.(*SimpleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_SetupNoteVault_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetupNoteVaultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).SetupNoteVault(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_SetupNoteVault_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).SetupNoteVault(ctx, req.(*SetupNoteVaultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_UpdateNoteVault_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateNoteVaultRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).UpdateNoteVault(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_UpdateNoteVault_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).UpdateNoteVault(ctx, req.(*UpdateNoteVaultRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_ResetNoteVault_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SimpleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).ResetNoteVault(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_ResetNoteVault_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).ResetNoteVault(ctx, req.(*SimpleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_PublishNote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(PublishNoteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).PublishNote(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_PublishNote_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).PublishNote(ctx, req.(*PublishNoteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_UnpublishNote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UnpublishNoteRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).UnpublishNote(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_UnpublishNote_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).UnpublishNote(ctx, req.(*UnpublishNoteRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_ListPublished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SimpleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).ListPublished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_ListPublished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).ListPublished(ctx, req.(*SimpleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_AdminListPublished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TargetPublishedRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).AdminListPublished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_AdminListPublished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).AdminListPublished(ctx, req.(*TargetPublishedRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_AdminListAllPublished_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SimpleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).AdminListAllPublished(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_AdminListAllPublished_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).AdminListAllPublished(ctx, req.(*SimpleRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _FolioService_AdminUnpublishNote_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AdminUnpublishRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(FolioServiceServer).AdminUnpublishNote(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: FolioService_AdminUnpublishNote_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(FolioServiceServer).AdminUnpublishNote(ctx, req.(*AdminUnpublishRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // FolioService_ServiceDesc is the grpc.ServiceDesc for FolioService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -532,6 +872,46 @@ var FolioService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetNoteQuota",
 			Handler:    _FolioService_SetNoteQuota_Handler,
+		},
+		{
+			MethodName: "GetNoteVault",
+			Handler:    _FolioService_GetNoteVault_Handler,
+		},
+		{
+			MethodName: "SetupNoteVault",
+			Handler:    _FolioService_SetupNoteVault_Handler,
+		},
+		{
+			MethodName: "UpdateNoteVault",
+			Handler:    _FolioService_UpdateNoteVault_Handler,
+		},
+		{
+			MethodName: "ResetNoteVault",
+			Handler:    _FolioService_ResetNoteVault_Handler,
+		},
+		{
+			MethodName: "PublishNote",
+			Handler:    _FolioService_PublishNote_Handler,
+		},
+		{
+			MethodName: "UnpublishNote",
+			Handler:    _FolioService_UnpublishNote_Handler,
+		},
+		{
+			MethodName: "ListPublished",
+			Handler:    _FolioService_ListPublished_Handler,
+		},
+		{
+			MethodName: "AdminListPublished",
+			Handler:    _FolioService_AdminListPublished_Handler,
+		},
+		{
+			MethodName: "AdminListAllPublished",
+			Handler:    _FolioService_AdminListAllPublished_Handler,
+		},
+		{
+			MethodName: "AdminUnpublishNote",
+			Handler:    _FolioService_AdminUnpublishNote_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

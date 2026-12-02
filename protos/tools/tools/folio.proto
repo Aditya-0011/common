@@ -16,6 +16,9 @@ message NoteSummary {
   int32 version = 5;
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp updated_at = 7;
+  bool encrypted = 8;
+  string public_id = 9;
+  bool published = 10;
 }
 
 message NoteQuota {
@@ -23,6 +26,8 @@ message NoteQuota {
   int32 max_bytes = 2;
   int32 used_notes = 3;
   int32 used_bytes = 4;
+  int32 max_published = 5;
+  int32 used_published = 6;
 }
 
 message ListNotesResponse {
@@ -41,6 +46,7 @@ message Note {
   NoteSummary summary = 1;
   string content = 2;
   optional NoteLock lock = 3;
+  bool encrypted = 4;
 }
 
 message GetNoteRequest {
@@ -60,6 +66,7 @@ message CreateNoteRequest {
     (buf.validate.field).string.pattern = "^[^/\\\\\\p{Cc}]+$"
   ];
   string content = 4 [(buf.validate.field).string.max_bytes = 1048576];
+  bool encrypted = 5;
 }
 
 message SaveNoteRequest {
@@ -68,6 +75,7 @@ message SaveNoteRequest {
   string editor_id = 3 [(buf.validate.field).string.pattern = "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-7[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"];
   int32 version = 4 [(buf.validate.field).int32.gt = 0];
   string content = 5 [(buf.validate.field).string.max_bytes = 1048576];
+  bool encrypted = 6;
 }
 
 message RenameNoteRequest {
@@ -147,6 +155,114 @@ message SetNoteQuotaRequest {
     (buf.validate.field).int32.gte = 1048576,
     (buf.validate.field).int32.lte = 2147483647
   ];
+  optional int32 max_published = 5 [
+    (buf.validate.field).int32.gte = 0,
+    (buf.validate.field).int32.lte = 1000
+  ];
+}
+
+message NoteVault {
+  string kdf_salt = 1;
+  int32 kdf_iterations = 2;
+  string wrapped_key = 3;
+  string recovery_salt = 4;
+  int32 recovery_iterations = 5;
+  string recovery_wrapped_key = 6;
+  int32 version = 7;
+}
+
+message GetNoteVaultResponse {
+  optional NoteVault vault = 1;
+}
+
+message SetupNoteVaultRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string kdf_salt = 2 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{22}$"];
+  int32 kdf_iterations = 3 [
+    (buf.validate.field).int32.gte = 100000,
+    (buf.validate.field).int32.lte = 10000000
+  ];
+  string wrapped_key = 4 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{40,128}$"];
+  string recovery_salt = 5 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{22}$"];
+  int32 recovery_iterations = 6 [
+    (buf.validate.field).int32.gte = 10000,
+    (buf.validate.field).int32.lte = 10000000
+  ];
+  string recovery_wrapped_key = 7 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{40,128}$"];
+}
+
+message UpdateNoteVaultRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 version = 2 [(buf.validate.field).int32.gt = 0];
+  string kdf_salt = 3 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{22}$"];
+  int32 kdf_iterations = 4 [
+    (buf.validate.field).int32.gte = 100000,
+    (buf.validate.field).int32.lte = 10000000
+  ];
+  string wrapped_key = 5 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{40,128}$"];
+  optional string recovery_salt = 6 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{22}$"];
+  optional int32 recovery_iterations = 7 [
+    (buf.validate.field).int32.gte = 10000,
+    (buf.validate.field).int32.lte = 10000000
+  ];
+  optional string recovery_wrapped_key = 8 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{40,128}$"];
+}
+
+message PublishNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message PublishNoteResponse {
+  string public_id = 1;
+  string url = 2;
+}
+
+message UnpublishNoteRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message PublishedNote {
+  int32 id = 1;
+  string public_id = 2;
+  string url = 3;
+  string title = 4;
+  string folder = 5;
+  google.protobuf.Timestamp published_at = 6;
+  bool outdated = 7;
+}
+
+message ListPublishedResponse {
+  bool publishing_enabled = 1;
+  repeated PublishedNote notes = 2;
+}
+
+message TargetPublishedRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message PublishedNoteWithOwner {
+  int32 user_id = 1;
+  int32 id = 2;
+  string public_id = 3;
+  string url = 4;
+  string title = 5;
+  string folder = 6;
+  google.protobuf.Timestamp published_at = 7;
+  bool outdated = 8;
+}
+
+message ListAllPublishedResponse {
+  bool publishing_enabled = 1;
+  repeated PublishedNoteWithOwner notes = 2;
+}
+
+message AdminUnpublishRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 target_user_id = 2 [(buf.validate.field).int32.gt = 0];
+  int32 id = 3 [(buf.validate.field).int32.gt = 0];
 }
 
 service FolioService {
@@ -165,4 +281,16 @@ service FolioService {
 
   rpc GetNoteQuota(TargetQuotaRequest) returns (NoteQuota);
   rpc SetNoteQuota(SetNoteQuotaRequest) returns (NoteQuota);
+
+  rpc GetNoteVault(SimpleRequest) returns (GetNoteVaultResponse);
+  rpc SetupNoteVault(SetupNoteVaultRequest) returns (SimpleResponse);
+  rpc UpdateNoteVault(UpdateNoteVaultRequest) returns (SimpleResponse);
+  rpc ResetNoteVault(SimpleRequest) returns (SimpleResponse);
+
+  rpc PublishNote(PublishNoteRequest) returns (PublishNoteResponse);
+  rpc UnpublishNote(UnpublishNoteRequest) returns (SimpleResponse);
+  rpc ListPublished(SimpleRequest) returns (ListPublishedResponse);
+  rpc AdminListPublished(TargetPublishedRequest) returns (ListPublishedResponse);
+  rpc AdminListAllPublished(SimpleRequest) returns (ListAllPublishedResponse);
+  rpc AdminUnpublishNote(AdminUnpublishRequest) returns (SimpleResponse);
 }
