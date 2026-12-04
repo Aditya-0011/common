@@ -32,21 +32,29 @@ const (
 	TechnologyCategory_TECHNOLOGY_CATEGORY_DB          TechnologyCategory = 3
 	TechnologyCategory_TECHNOLOGY_CATEGORY_LANGUAGE    TechnologyCategory = 4
 	TechnologyCategory_TECHNOLOGY_CATEGORY_TOOL        TechnologyCategory = 5
-	TechnologyCategory_TECHNOLOGY_CATEGORY_ACADEMICS   TechnologyCategory = 6
-	TechnologyCategory_TECHNOLOGY_CATEGORY_NONE        TechnologyCategory = 7
+	// Deprecated: Marked as deprecated in manager/portfolio.proto.
+	TechnologyCategory_TECHNOLOGY_CATEGORY_ACADEMICS TechnologyCategory = 6
+	// Deprecated: Marked as deprecated in manager/portfolio.proto.
+	TechnologyCategory_TECHNOLOGY_CATEGORY_NONE  TechnologyCategory = 7
+	TechnologyCategory_TECHNOLOGY_CATEGORY_APIS  TechnologyCategory = 8
+	TechnologyCategory_TECHNOLOGY_CATEGORY_CLOUD TechnologyCategory = 9
+	TechnologyCategory_TECHNOLOGY_CATEGORY_OTHER TechnologyCategory = 10
 )
 
 // Enum value maps for TechnologyCategory.
 var (
 	TechnologyCategory_name = map[int32]string{
-		0: "TECHNOLOGY_CATEGORY_UNSPECIFIED",
-		1: "TECHNOLOGY_CATEGORY_FRONTEND",
-		2: "TECHNOLOGY_CATEGORY_BACKEND",
-		3: "TECHNOLOGY_CATEGORY_DB",
-		4: "TECHNOLOGY_CATEGORY_LANGUAGE",
-		5: "TECHNOLOGY_CATEGORY_TOOL",
-		6: "TECHNOLOGY_CATEGORY_ACADEMICS",
-		7: "TECHNOLOGY_CATEGORY_NONE",
+		0:  "TECHNOLOGY_CATEGORY_UNSPECIFIED",
+		1:  "TECHNOLOGY_CATEGORY_FRONTEND",
+		2:  "TECHNOLOGY_CATEGORY_BACKEND",
+		3:  "TECHNOLOGY_CATEGORY_DB",
+		4:  "TECHNOLOGY_CATEGORY_LANGUAGE",
+		5:  "TECHNOLOGY_CATEGORY_TOOL",
+		6:  "TECHNOLOGY_CATEGORY_ACADEMICS",
+		7:  "TECHNOLOGY_CATEGORY_NONE",
+		8:  "TECHNOLOGY_CATEGORY_APIS",
+		9:  "TECHNOLOGY_CATEGORY_CLOUD",
+		10: "TECHNOLOGY_CATEGORY_OTHER",
 	}
 	TechnologyCategory_value = map[string]int32{
 		"TECHNOLOGY_CATEGORY_UNSPECIFIED": 0,
@@ -57,6 +65,9 @@ var (
 		"TECHNOLOGY_CATEGORY_TOOL":        5,
 		"TECHNOLOGY_CATEGORY_ACADEMICS":   6,
 		"TECHNOLOGY_CATEGORY_NONE":        7,
+		"TECHNOLOGY_CATEGORY_APIS":        8,
+		"TECHNOLOGY_CATEGORY_CLOUD":       9,
+		"TECHNOLOGY_CATEGORY_OTHER":       10,
 	}
 )
 
@@ -87,6 +98,58 @@ func (TechnologyCategory) EnumDescriptor() ([]byte, []int) {
 	return file_manager_portfolio_proto_rawDescGZIP(), []int{0}
 }
 
+type TechnologyVisibility int32
+
+const (
+	TechnologyVisibility_TECHNOLOGY_VISIBILITY_UNSPECIFIED TechnologyVisibility = 0
+	TechnologyVisibility_TECHNOLOGY_VISIBILITY_SHOWN       TechnologyVisibility = 1
+	TechnologyVisibility_TECHNOLOGY_VISIBILITY_ACADEMIC    TechnologyVisibility = 2
+	TechnologyVisibility_TECHNOLOGY_VISIBILITY_HIDDEN      TechnologyVisibility = 3
+)
+
+// Enum value maps for TechnologyVisibility.
+var (
+	TechnologyVisibility_name = map[int32]string{
+		0: "TECHNOLOGY_VISIBILITY_UNSPECIFIED",
+		1: "TECHNOLOGY_VISIBILITY_SHOWN",
+		2: "TECHNOLOGY_VISIBILITY_ACADEMIC",
+		3: "TECHNOLOGY_VISIBILITY_HIDDEN",
+	}
+	TechnologyVisibility_value = map[string]int32{
+		"TECHNOLOGY_VISIBILITY_UNSPECIFIED": 0,
+		"TECHNOLOGY_VISIBILITY_SHOWN":       1,
+		"TECHNOLOGY_VISIBILITY_ACADEMIC":    2,
+		"TECHNOLOGY_VISIBILITY_HIDDEN":      3,
+	}
+)
+
+func (x TechnologyVisibility) Enum() *TechnologyVisibility {
+	p := new(TechnologyVisibility)
+	*p = x
+	return p
+}
+
+func (x TechnologyVisibility) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (TechnologyVisibility) Descriptor() protoreflect.EnumDescriptor {
+	return file_manager_portfolio_proto_enumTypes[1].Descriptor()
+}
+
+func (TechnologyVisibility) Type() protoreflect.EnumType {
+	return &file_manager_portfolio_proto_enumTypes[1]
+}
+
+func (x TechnologyVisibility) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use TechnologyVisibility.Descriptor instead.
+func (TechnologyVisibility) EnumDescriptor() ([]byte, []int) {
+	return file_manager_portfolio_proto_rawDescGZIP(), []int{1}
+}
+
 type Technology struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	Id               int32                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -95,6 +158,7 @@ type Technology struct {
 	FallbackImageUrl string                 `protobuf:"bytes,4,opt,name=fallback_image_url,json=fallbackImageUrl,proto3" json:"fallback_image_url,omitempty"`
 	Category         TechnologyCategory     `protobuf:"varint,5,opt,name=category,proto3,enum=manager.TechnologyCategory" json:"category,omitempty"`
 	UpdatedAt        *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Visibility       TechnologyVisibility   `protobuf:"varint,7,opt,name=visibility,proto3,enum=manager.TechnologyVisibility" json:"visibility,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -169,6 +233,13 @@ func (x *Technology) GetUpdatedAt() *timestamppb.Timestamp {
 		return x.UpdatedAt
 	}
 	return nil
+}
+
+func (x *Technology) GetVisibility() TechnologyVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return TechnologyVisibility_TECHNOLOGY_VISIBILITY_UNSPECIFIED
 }
 
 type TechnologySummary struct {
@@ -290,6 +361,7 @@ type TechnologyCreateRequest struct {
 	ImageUrl         string                 `protobuf:"bytes,3,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
 	FallbackImageUrl string                 `protobuf:"bytes,4,opt,name=fallback_image_url,json=fallbackImageUrl,proto3" json:"fallback_image_url,omitempty"`
 	Category         TechnologyCategory     `protobuf:"varint,5,opt,name=category,proto3,enum=manager.TechnologyCategory" json:"category,omitempty"`
+	Visibility       TechnologyVisibility   `protobuf:"varint,6,opt,name=visibility,proto3,enum=manager.TechnologyVisibility" json:"visibility,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -359,6 +431,13 @@ func (x *TechnologyCreateRequest) GetCategory() TechnologyCategory {
 	return TechnologyCategory_TECHNOLOGY_CATEGORY_UNSPECIFIED
 }
 
+func (x *TechnologyCreateRequest) GetVisibility() TechnologyVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return TechnologyVisibility_TECHNOLOGY_VISIBILITY_UNSPECIFIED
+}
+
 type TechnologyUpdateRequest struct {
 	state            protoimpl.MessageState `protogen:"open.v1"`
 	UserId           int32                  `protobuf:"varint,1,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
@@ -367,6 +446,7 @@ type TechnologyUpdateRequest struct {
 	ImageUrl         string                 `protobuf:"bytes,4,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
 	FallbackImageUrl string                 `protobuf:"bytes,5,opt,name=fallback_image_url,json=fallbackImageUrl,proto3" json:"fallback_image_url,omitempty"`
 	Category         TechnologyCategory     `protobuf:"varint,6,opt,name=category,proto3,enum=manager.TechnologyCategory" json:"category,omitempty"`
+	Visibility       TechnologyVisibility   `protobuf:"varint,7,opt,name=visibility,proto3,enum=manager.TechnologyVisibility" json:"visibility,omitempty"`
 	unknownFields    protoimpl.UnknownFields
 	sizeCache        protoimpl.SizeCache
 }
@@ -441,6 +521,13 @@ func (x *TechnologyUpdateRequest) GetCategory() TechnologyCategory {
 		return x.Category
 	}
 	return TechnologyCategory_TECHNOLOGY_CATEGORY_UNSPECIFIED
+}
+
+func (x *TechnologyUpdateRequest) GetVisibility() TechnologyVisibility {
+	if x != nil {
+		return x.Visibility
+	}
+	return TechnologyVisibility_TECHNOLOGY_VISIBILITY_UNSPECIFIED
 }
 
 type Project struct {
@@ -1639,7 +1726,7 @@ var File_manager_portfolio_proto protoreflect.FileDescriptor
 
 const file_manager_portfolio_proto_rawDesc = "" +
 	"\n" +
-	"\x17manager/portfolio.proto\x12\amanager\x1a\x1bbuf/validate/validate.proto\x1a\x14manager/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xef\x01\n" +
+	"\x17manager/portfolio.proto\x12\amanager\x1a\x1bbuf/validate/validate.proto\x1a\x14manager/common.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xae\x02\n" +
 	"\n" +
 	"Technology\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
@@ -1648,14 +1735,17 @@ const file_manager_portfolio_proto_rawDesc = "" +
 	"\x12fallback_image_url\x18\x04 \x01(\tR\x10fallbackImageUrl\x127\n" +
 	"\bcategory\x18\x05 \x01(\x0e2\x1b.manager.TechnologyCategoryR\bcategory\x129\n" +
 	"\n" +
-	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x82\x01\n" +
+	"updated_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12=\n" +
+	"\n" +
+	"visibility\x18\a \x01(\x0e2\x1d.manager.TechnologyVisibilityR\n" +
+	"visibility\"\x82\x01\n" +
 	"\x11TechnologySummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
 	"\timage_url\x18\x03 \x01(\tR\bimageUrl\x12,\n" +
 	"\x12fallback_image_url\x18\x04 \x01(\tR\x10fallbackImageUrl\"R\n" +
 	"\x17GetTechnologiesResponse\x127\n" +
-	"\ftechnologies\x18\x01 \x03(\v2\x13.manager.TechnologyR\ftechnologies\"\x9d\x02\n" +
+	"\ftechnologies\x18\x01 \x03(\v2\x13.manager.TechnologyR\ftechnologies\"\xfa\x02\n" +
 	"\x17TechnologyCreateRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
@@ -1663,9 +1753,12 @@ const file_manager_portfolio_proto_rawDesc = "" +
 	"\timage_url\x18\x03 \x01(\tB\x17\xbaH\x14r\x12\x18\xff\x012\n" +
 	"^https?://\x88\x01\x01R\bimageUrl\x12E\n" +
 	"\x12fallback_image_url\x18\x04 \x01(\tB\x17\xbaH\x14r\x12\x18\xff\x012\n" +
-	"^https?://\x88\x01\x01R\x10fallbackImageUrl\x12C\n" +
-	"\bcategory\x18\x05 \x01(\x0e2\x1b.manager.TechnologyCategoryB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\bcategory\"\xb6\x02\n" +
+	"^https?://\x88\x01\x01R\x10fallbackImageUrl\x12Q\n" +
+	"\bcategory\x18\x05 \x01(\x0e2\x1b.manager.TechnologyCategoryB\x18\xbaH\x15\x82\x01\x12\x10\x01\x18\x01\x18\x02\x18\x03\x18\x04\x18\x05\x18\b\x18\t\x18\n" +
+	"R\bcategory\x12M\n" +
+	"\n" +
+	"visibility\x18\x06 \x01(\x0e2\x1d.manager.TechnologyVisibilityB\x0e\xbaH\v\x82\x01\b\x10\x01\x18\x01\x18\x02\x18\x03R\n" +
+	"visibility\"\x93\x03\n" +
 	"\x17TechnologyUpdateRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12\x1e\n" +
@@ -1674,9 +1767,12 @@ const file_manager_portfolio_proto_rawDesc = "" +
 	"\timage_url\x18\x04 \x01(\tB\x17\xbaH\x14r\x12\x18\xff\x012\n" +
 	"^https?://\x88\x01\x01R\bimageUrl\x12E\n" +
 	"\x12fallback_image_url\x18\x05 \x01(\tB\x17\xbaH\x14r\x12\x18\xff\x012\n" +
-	"^https?://\x88\x01\x01R\x10fallbackImageUrl\x12C\n" +
-	"\bcategory\x18\x06 \x01(\x0e2\x1b.manager.TechnologyCategoryB\n" +
-	"\xbaH\a\x82\x01\x04\x10\x01 \x00R\bcategory\"\xec\x02\n" +
+	"^https?://\x88\x01\x01R\x10fallbackImageUrl\x12Q\n" +
+	"\bcategory\x18\x06 \x01(\x0e2\x1b.manager.TechnologyCategoryB\x18\xbaH\x15\x82\x01\x12\x10\x01\x18\x01\x18\x02\x18\x03\x18\x04\x18\x05\x18\b\x18\t\x18\n" +
+	"R\bcategory\x12M\n" +
+	"\n" +
+	"visibility\x18\a \x01(\x0e2\x1d.manager.TechnologyVisibilityB\x0e\xbaH\v\x82\x01\b\x10\x01\x18\x01\x18\x02\x18\x03R\n" +
+	"visibility\"\xec\x02\n" +
 	"\aProject\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
@@ -1804,16 +1900,25 @@ const file_manager_portfolio_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\xf4\x03R\amessage\"R\n" +
 	"\x14DeleteMessageRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x18\n" +
-	"\x02id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id*\x99\x02\n" +
+	"\x02id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id*\xfd\x02\n" +
 	"\x12TechnologyCategory\x12#\n" +
 	"\x1fTECHNOLOGY_CATEGORY_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cTECHNOLOGY_CATEGORY_FRONTEND\x10\x01\x12\x1f\n" +
 	"\x1bTECHNOLOGY_CATEGORY_BACKEND\x10\x02\x12\x1a\n" +
 	"\x16TECHNOLOGY_CATEGORY_DB\x10\x03\x12 \n" +
 	"\x1cTECHNOLOGY_CATEGORY_LANGUAGE\x10\x04\x12\x1c\n" +
-	"\x18TECHNOLOGY_CATEGORY_TOOL\x10\x05\x12!\n" +
-	"\x1dTECHNOLOGY_CATEGORY_ACADEMICS\x10\x06\x12\x1c\n" +
-	"\x18TECHNOLOGY_CATEGORY_NONE\x10\a2\xda\b\n" +
+	"\x18TECHNOLOGY_CATEGORY_TOOL\x10\x05\x12%\n" +
+	"\x1dTECHNOLOGY_CATEGORY_ACADEMICS\x10\x06\x1a\x02\b\x01\x12 \n" +
+	"\x18TECHNOLOGY_CATEGORY_NONE\x10\a\x1a\x02\b\x01\x12\x1c\n" +
+	"\x18TECHNOLOGY_CATEGORY_APIS\x10\b\x12\x1d\n" +
+	"\x19TECHNOLOGY_CATEGORY_CLOUD\x10\t\x12\x1d\n" +
+	"\x19TECHNOLOGY_CATEGORY_OTHER\x10\n" +
+	"*\xa4\x01\n" +
+	"\x14TechnologyVisibility\x12%\n" +
+	"!TECHNOLOGY_VISIBILITY_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x1bTECHNOLOGY_VISIBILITY_SHOWN\x10\x01\x12\"\n" +
+	"\x1eTECHNOLOGY_VISIBILITY_ACADEMIC\x10\x02\x12 \n" +
+	"\x1cTECHNOLOGY_VISIBILITY_HIDDEN\x10\x032\xda\b\n" +
 	"\x10PortfolioService\x12C\n" +
 	"\vGetMessages\x12\x16.manager.SimpleRequest\x1a\x1c.manager.GetMessagesResponse\x12A\n" +
 	"\n" +
@@ -1844,90 +1949,94 @@ func file_manager_portfolio_proto_rawDescGZIP() []byte {
 	return file_manager_portfolio_proto_rawDescData
 }
 
-var file_manager_portfolio_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_manager_portfolio_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_manager_portfolio_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_manager_portfolio_proto_goTypes = []any{
 	(TechnologyCategory)(0),         // 0: manager.TechnologyCategory
-	(*Technology)(nil),              // 1: manager.Technology
-	(*TechnologySummary)(nil),       // 2: manager.TechnologySummary
-	(*GetTechnologiesResponse)(nil), // 3: manager.GetTechnologiesResponse
-	(*TechnologyCreateRequest)(nil), // 4: manager.TechnologyCreateRequest
-	(*TechnologyUpdateRequest)(nil), // 5: manager.TechnologyUpdateRequest
-	(*Project)(nil),                 // 6: manager.Project
-	(*ProjectSummary)(nil),          // 7: manager.ProjectSummary
-	(*GetProjectsResponse)(nil),     // 8: manager.GetProjectsResponse
-	(*ProjectCreateRequest)(nil),    // 9: manager.ProjectCreateRequest
-	(*ProjectUpdateRequest)(nil),    // 10: manager.ProjectUpdateRequest
-	(*Position)(nil),                // 11: manager.Position
-	(*PositionCreate)(nil),          // 12: manager.PositionCreate
-	(*PositionUpdate)(nil),          // 13: manager.PositionUpdate
-	(*Experience)(nil),              // 14: manager.Experience
-	(*GetExperiencesResponse)(nil),  // 15: manager.GetExperiencesResponse
-	(*ExperienceCreateRequest)(nil), // 16: manager.ExperienceCreateRequest
-	(*ExperienceUpdateRequest)(nil), // 17: manager.ExperienceUpdateRequest
-	(*Message)(nil),                 // 18: manager.Message
-	(*GetMessagesResponse)(nil),     // 19: manager.GetMessagesResponse
-	(*AddMessageRequest)(nil),       // 20: manager.AddMessageRequest
-	(*DeleteMessageRequest)(nil),    // 21: manager.DeleteMessageRequest
-	(*timestamppb.Timestamp)(nil),   // 22: google.protobuf.Timestamp
-	(*SimpleRequest)(nil),           // 23: manager.SimpleRequest
-	(*DeleteRequest)(nil),           // 24: manager.DeleteRequest
-	(*SimpleResponse)(nil),          // 25: manager.SimpleResponse
+	(TechnologyVisibility)(0),       // 1: manager.TechnologyVisibility
+	(*Technology)(nil),              // 2: manager.Technology
+	(*TechnologySummary)(nil),       // 3: manager.TechnologySummary
+	(*GetTechnologiesResponse)(nil), // 4: manager.GetTechnologiesResponse
+	(*TechnologyCreateRequest)(nil), // 5: manager.TechnologyCreateRequest
+	(*TechnologyUpdateRequest)(nil), // 6: manager.TechnologyUpdateRequest
+	(*Project)(nil),                 // 7: manager.Project
+	(*ProjectSummary)(nil),          // 8: manager.ProjectSummary
+	(*GetProjectsResponse)(nil),     // 9: manager.GetProjectsResponse
+	(*ProjectCreateRequest)(nil),    // 10: manager.ProjectCreateRequest
+	(*ProjectUpdateRequest)(nil),    // 11: manager.ProjectUpdateRequest
+	(*Position)(nil),                // 12: manager.Position
+	(*PositionCreate)(nil),          // 13: manager.PositionCreate
+	(*PositionUpdate)(nil),          // 14: manager.PositionUpdate
+	(*Experience)(nil),              // 15: manager.Experience
+	(*GetExperiencesResponse)(nil),  // 16: manager.GetExperiencesResponse
+	(*ExperienceCreateRequest)(nil), // 17: manager.ExperienceCreateRequest
+	(*ExperienceUpdateRequest)(nil), // 18: manager.ExperienceUpdateRequest
+	(*Message)(nil),                 // 19: manager.Message
+	(*GetMessagesResponse)(nil),     // 20: manager.GetMessagesResponse
+	(*AddMessageRequest)(nil),       // 21: manager.AddMessageRequest
+	(*DeleteMessageRequest)(nil),    // 22: manager.DeleteMessageRequest
+	(*timestamppb.Timestamp)(nil),   // 23: google.protobuf.Timestamp
+	(*SimpleRequest)(nil),           // 24: manager.SimpleRequest
+	(*DeleteRequest)(nil),           // 25: manager.DeleteRequest
+	(*SimpleResponse)(nil),          // 26: manager.SimpleResponse
 }
 var file_manager_portfolio_proto_depIdxs = []int32{
 	0,  // 0: manager.Technology.category:type_name -> manager.TechnologyCategory
-	22, // 1: manager.Technology.updated_at:type_name -> google.protobuf.Timestamp
-	1,  // 2: manager.GetTechnologiesResponse.technologies:type_name -> manager.Technology
-	0,  // 3: manager.TechnologyCreateRequest.category:type_name -> manager.TechnologyCategory
-	0,  // 4: manager.TechnologyUpdateRequest.category:type_name -> manager.TechnologyCategory
-	2,  // 5: manager.Project.technologies:type_name -> manager.TechnologySummary
-	22, // 6: manager.Project.updated_at:type_name -> google.protobuf.Timestamp
-	6,  // 7: manager.GetProjectsResponse.projects:type_name -> manager.Project
-	7,  // 8: manager.Position.projects:type_name -> manager.ProjectSummary
-	11, // 9: manager.Experience.positions:type_name -> manager.Position
-	2,  // 10: manager.Experience.technologies:type_name -> manager.TechnologySummary
-	22, // 11: manager.Experience.updated_at:type_name -> google.protobuf.Timestamp
-	14, // 12: manager.GetExperiencesResponse.experiences:type_name -> manager.Experience
-	12, // 13: manager.ExperienceCreateRequest.positions:type_name -> manager.PositionCreate
-	13, // 14: manager.ExperienceUpdateRequest.positions:type_name -> manager.PositionUpdate
-	22, // 15: manager.Message.created_at:type_name -> google.protobuf.Timestamp
-	22, // 16: manager.Message.updated_at:type_name -> google.protobuf.Timestamp
-	18, // 17: manager.GetMessagesResponse.messages:type_name -> manager.Message
-	23, // 18: manager.PortfolioService.GetMessages:input_type -> manager.SimpleRequest
-	20, // 19: manager.PortfolioService.AddMessage:input_type -> manager.AddMessageRequest
-	21, // 20: manager.PortfolioService.DeleteMessage:input_type -> manager.DeleteMessageRequest
-	23, // 21: manager.PortfolioService.GetTechnologies:input_type -> manager.SimpleRequest
-	4,  // 22: manager.PortfolioService.CreateTechnology:input_type -> manager.TechnologyCreateRequest
-	5,  // 23: manager.PortfolioService.UpdateTechnology:input_type -> manager.TechnologyUpdateRequest
-	24, // 24: manager.PortfolioService.DeleteTechnology:input_type -> manager.DeleteRequest
-	23, // 25: manager.PortfolioService.GetProjects:input_type -> manager.SimpleRequest
-	9,  // 26: manager.PortfolioService.CreateProject:input_type -> manager.ProjectCreateRequest
-	10, // 27: manager.PortfolioService.UpdateProject:input_type -> manager.ProjectUpdateRequest
-	24, // 28: manager.PortfolioService.DeleteProject:input_type -> manager.DeleteRequest
-	23, // 29: manager.PortfolioService.GetExperiences:input_type -> manager.SimpleRequest
-	16, // 30: manager.PortfolioService.CreateExperience:input_type -> manager.ExperienceCreateRequest
-	17, // 31: manager.PortfolioService.UpdateExperience:input_type -> manager.ExperienceUpdateRequest
-	24, // 32: manager.PortfolioService.DeleteExperience:input_type -> manager.DeleteRequest
-	19, // 33: manager.PortfolioService.GetMessages:output_type -> manager.GetMessagesResponse
-	25, // 34: manager.PortfolioService.AddMessage:output_type -> manager.SimpleResponse
-	25, // 35: manager.PortfolioService.DeleteMessage:output_type -> manager.SimpleResponse
-	3,  // 36: manager.PortfolioService.GetTechnologies:output_type -> manager.GetTechnologiesResponse
-	25, // 37: manager.PortfolioService.CreateTechnology:output_type -> manager.SimpleResponse
-	25, // 38: manager.PortfolioService.UpdateTechnology:output_type -> manager.SimpleResponse
-	25, // 39: manager.PortfolioService.DeleteTechnology:output_type -> manager.SimpleResponse
-	8,  // 40: manager.PortfolioService.GetProjects:output_type -> manager.GetProjectsResponse
-	25, // 41: manager.PortfolioService.CreateProject:output_type -> manager.SimpleResponse
-	25, // 42: manager.PortfolioService.UpdateProject:output_type -> manager.SimpleResponse
-	25, // 43: manager.PortfolioService.DeleteProject:output_type -> manager.SimpleResponse
-	15, // 44: manager.PortfolioService.GetExperiences:output_type -> manager.GetExperiencesResponse
-	25, // 45: manager.PortfolioService.CreateExperience:output_type -> manager.SimpleResponse
-	25, // 46: manager.PortfolioService.UpdateExperience:output_type -> manager.SimpleResponse
-	25, // 47: manager.PortfolioService.DeleteExperience:output_type -> manager.SimpleResponse
-	33, // [33:48] is the sub-list for method output_type
-	18, // [18:33] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	23, // 1: manager.Technology.updated_at:type_name -> google.protobuf.Timestamp
+	1,  // 2: manager.Technology.visibility:type_name -> manager.TechnologyVisibility
+	2,  // 3: manager.GetTechnologiesResponse.technologies:type_name -> manager.Technology
+	0,  // 4: manager.TechnologyCreateRequest.category:type_name -> manager.TechnologyCategory
+	1,  // 5: manager.TechnologyCreateRequest.visibility:type_name -> manager.TechnologyVisibility
+	0,  // 6: manager.TechnologyUpdateRequest.category:type_name -> manager.TechnologyCategory
+	1,  // 7: manager.TechnologyUpdateRequest.visibility:type_name -> manager.TechnologyVisibility
+	3,  // 8: manager.Project.technologies:type_name -> manager.TechnologySummary
+	23, // 9: manager.Project.updated_at:type_name -> google.protobuf.Timestamp
+	7,  // 10: manager.GetProjectsResponse.projects:type_name -> manager.Project
+	8,  // 11: manager.Position.projects:type_name -> manager.ProjectSummary
+	12, // 12: manager.Experience.positions:type_name -> manager.Position
+	3,  // 13: manager.Experience.technologies:type_name -> manager.TechnologySummary
+	23, // 14: manager.Experience.updated_at:type_name -> google.protobuf.Timestamp
+	15, // 15: manager.GetExperiencesResponse.experiences:type_name -> manager.Experience
+	13, // 16: manager.ExperienceCreateRequest.positions:type_name -> manager.PositionCreate
+	14, // 17: manager.ExperienceUpdateRequest.positions:type_name -> manager.PositionUpdate
+	23, // 18: manager.Message.created_at:type_name -> google.protobuf.Timestamp
+	23, // 19: manager.Message.updated_at:type_name -> google.protobuf.Timestamp
+	19, // 20: manager.GetMessagesResponse.messages:type_name -> manager.Message
+	24, // 21: manager.PortfolioService.GetMessages:input_type -> manager.SimpleRequest
+	21, // 22: manager.PortfolioService.AddMessage:input_type -> manager.AddMessageRequest
+	22, // 23: manager.PortfolioService.DeleteMessage:input_type -> manager.DeleteMessageRequest
+	24, // 24: manager.PortfolioService.GetTechnologies:input_type -> manager.SimpleRequest
+	5,  // 25: manager.PortfolioService.CreateTechnology:input_type -> manager.TechnologyCreateRequest
+	6,  // 26: manager.PortfolioService.UpdateTechnology:input_type -> manager.TechnologyUpdateRequest
+	25, // 27: manager.PortfolioService.DeleteTechnology:input_type -> manager.DeleteRequest
+	24, // 28: manager.PortfolioService.GetProjects:input_type -> manager.SimpleRequest
+	10, // 29: manager.PortfolioService.CreateProject:input_type -> manager.ProjectCreateRequest
+	11, // 30: manager.PortfolioService.UpdateProject:input_type -> manager.ProjectUpdateRequest
+	25, // 31: manager.PortfolioService.DeleteProject:input_type -> manager.DeleteRequest
+	24, // 32: manager.PortfolioService.GetExperiences:input_type -> manager.SimpleRequest
+	17, // 33: manager.PortfolioService.CreateExperience:input_type -> manager.ExperienceCreateRequest
+	18, // 34: manager.PortfolioService.UpdateExperience:input_type -> manager.ExperienceUpdateRequest
+	25, // 35: manager.PortfolioService.DeleteExperience:input_type -> manager.DeleteRequest
+	20, // 36: manager.PortfolioService.GetMessages:output_type -> manager.GetMessagesResponse
+	26, // 37: manager.PortfolioService.AddMessage:output_type -> manager.SimpleResponse
+	26, // 38: manager.PortfolioService.DeleteMessage:output_type -> manager.SimpleResponse
+	4,  // 39: manager.PortfolioService.GetTechnologies:output_type -> manager.GetTechnologiesResponse
+	26, // 40: manager.PortfolioService.CreateTechnology:output_type -> manager.SimpleResponse
+	26, // 41: manager.PortfolioService.UpdateTechnology:output_type -> manager.SimpleResponse
+	26, // 42: manager.PortfolioService.DeleteTechnology:output_type -> manager.SimpleResponse
+	9,  // 43: manager.PortfolioService.GetProjects:output_type -> manager.GetProjectsResponse
+	26, // 44: manager.PortfolioService.CreateProject:output_type -> manager.SimpleResponse
+	26, // 45: manager.PortfolioService.UpdateProject:output_type -> manager.SimpleResponse
+	26, // 46: manager.PortfolioService.DeleteProject:output_type -> manager.SimpleResponse
+	16, // 47: manager.PortfolioService.GetExperiences:output_type -> manager.GetExperiencesResponse
+	26, // 48: manager.PortfolioService.CreateExperience:output_type -> manager.SimpleResponse
+	26, // 49: manager.PortfolioService.UpdateExperience:output_type -> manager.SimpleResponse
+	26, // 50: manager.PortfolioService.DeleteExperience:output_type -> manager.SimpleResponse
+	36, // [36:51] is the sub-list for method output_type
+	21, // [21:36] is the sub-list for method input_type
+	21, // [21:21] is the sub-list for extension type_name
+	21, // [21:21] is the sub-list for extension extendee
+	0,  // [0:21] is the sub-list for field type_name
 }
 
 func init() { file_manager_portfolio_proto_init() }
@@ -1946,7 +2055,7 @@ func file_manager_portfolio_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_manager_portfolio_proto_rawDesc), len(file_manager_portfolio_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   1,

@@ -15,8 +15,18 @@ enum TechnologyCategory {
   TECHNOLOGY_CATEGORY_DB = 3;
   TECHNOLOGY_CATEGORY_LANGUAGE = 4;
   TECHNOLOGY_CATEGORY_TOOL = 5;
-  TECHNOLOGY_CATEGORY_ACADEMICS = 6;
-  TECHNOLOGY_CATEGORY_NONE = 7;
+  TECHNOLOGY_CATEGORY_ACADEMICS = 6 [deprecated = true];
+  TECHNOLOGY_CATEGORY_NONE = 7 [deprecated = true];
+  TECHNOLOGY_CATEGORY_APIS = 8;
+  TECHNOLOGY_CATEGORY_CLOUD = 9;
+  TECHNOLOGY_CATEGORY_OTHER = 10;
+}
+
+enum TechnologyVisibility {
+  TECHNOLOGY_VISIBILITY_UNSPECIFIED = 0;
+  TECHNOLOGY_VISIBILITY_SHOWN = 1;
+  TECHNOLOGY_VISIBILITY_ACADEMIC = 2;
+  TECHNOLOGY_VISIBILITY_HIDDEN = 3;
 }
 
 message Technology {
@@ -26,6 +36,7 @@ message Technology {
   string fallback_image_url = 4;
   TechnologyCategory category = 5;
   google.protobuf.Timestamp updated_at = 6;
+  TechnologyVisibility visibility = 7;
 }
 
 message TechnologySummary {
@@ -56,8 +67,16 @@ message TechnologyCreateRequest {
     (buf.validate.field).string.pattern = "^https?://"
   ];
   TechnologyCategory category = 5 [
-    (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 0
+    (buf.validate.field).enum = {
+      defined_only: true
+      in: [1, 2, 3, 4, 5, 8, 9, 10]
+    }
+  ];
+  TechnologyVisibility visibility = 6 [
+    (buf.validate.field).enum = {
+      defined_only: true
+      in: [1, 2, 3]
+    }
   ];
 }
 
@@ -79,8 +98,16 @@ message TechnologyUpdateRequest {
     (buf.validate.field).string.pattern = "^https?://"
   ];
   TechnologyCategory category = 6 [
-    (buf.validate.field).enum.defined_only = true,
-    (buf.validate.field).enum.not_in = 0
+    (buf.validate.field).enum = {
+      defined_only: true
+      in: [1, 2, 3, 4, 5, 8, 9, 10]
+    }
+  ];
+  TechnologyVisibility visibility = 7 [
+    (buf.validate.field).enum = {
+      defined_only: true
+      in: [1, 2, 3]
+    }
   ];
 }
 
