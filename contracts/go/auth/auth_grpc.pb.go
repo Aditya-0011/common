@@ -33,6 +33,11 @@ const (
 	AuthService_RevokeKey_FullMethodName             = "/auth.AuthService/RevokeKey"
 	AuthService_SetKeyOrigins_FullMethodName         = "/auth.AuthService/SetKeyOrigins"
 	AuthService_ListKeyOrigins_FullMethodName        = "/auth.AuthService/ListKeyOrigins"
+	AuthService_ListAccessTokens_FullMethodName      = "/auth.AuthService/ListAccessTokens"
+	AuthService_CreateAccessToken_FullMethodName     = "/auth.AuthService/CreateAccessToken"
+	AuthService_UpdateAccessToken_FullMethodName     = "/auth.AuthService/UpdateAccessToken"
+	AuthService_RevokeAccessToken_FullMethodName     = "/auth.AuthService/RevokeAccessToken"
+	AuthService_ValidateAccessToken_FullMethodName   = "/auth.AuthService/ValidateAccessToken"
 	AuthService_ListMyProjects_FullMethodName        = "/auth.AuthService/ListMyProjects"
 	AuthService_ListProjects_FullMethodName          = "/auth.AuthService/ListProjects"
 	AuthService_SaveProject_FullMethodName           = "/auth.AuthService/SaveProject"
@@ -63,6 +68,11 @@ type AuthServiceClient interface {
 	RevokeKey(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*RevokeKeyResponse, error)
 	SetKeyOrigins(ctx context.Context, in *SetKeyOriginsRequest, opts ...grpc.CallOption) (*KeyOriginsResponse, error)
 	ListKeyOrigins(ctx context.Context, in *ListKeyOriginsRequest, opts ...grpc.CallOption) (*KeyOriginsResponse, error)
+	ListAccessTokens(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*AccessTokensResponse, error)
+	CreateAccessToken(ctx context.Context, in *CreateAccessTokenRequest, opts ...grpc.CallOption) (*CreateAccessTokenResponse, error)
+	UpdateAccessToken(ctx context.Context, in *UpdateAccessTokenRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	RevokeAccessToken(ctx context.Context, in *RevokeAccessTokenRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
+	ValidateAccessToken(ctx context.Context, in *ValidateAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenIdentity, error)
 	ListMyProjects(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*ProjectsResponse, error)
 	ListProjects(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*ProjectsResponse, error)
 	SaveProject(ctx context.Context, in *SaveProjectRequest, opts ...grpc.CallOption) (*SimpleResponse, error)
@@ -223,6 +233,56 @@ func (c *authServiceClient) ListKeyOrigins(ctx context.Context, in *ListKeyOrigi
 	return out, nil
 }
 
+func (c *authServiceClient) ListAccessTokens(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*AccessTokensResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AccessTokensResponse)
+	err := c.cc.Invoke(ctx, AuthService_ListAccessTokens_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) CreateAccessToken(ctx context.Context, in *CreateAccessTokenRequest, opts ...grpc.CallOption) (*CreateAccessTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateAccessTokenResponse)
+	err := c.cc.Invoke(ctx, AuthService_CreateAccessToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) UpdateAccessToken(ctx context.Context, in *UpdateAccessTokenRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, AuthService_UpdateAccessToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) RevokeAccessToken(ctx context.Context, in *RevokeAccessTokenRequest, opts ...grpc.CallOption) (*SimpleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SimpleResponse)
+	err := c.cc.Invoke(ctx, AuthService_RevokeAccessToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) ValidateAccessToken(ctx context.Context, in *ValidateAccessTokenRequest, opts ...grpc.CallOption) (*AccessTokenIdentity, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AccessTokenIdentity)
+	err := c.cc.Invoke(ctx, AuthService_ValidateAccessToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *authServiceClient) ListMyProjects(ctx context.Context, in *UserRequest, opts ...grpc.CallOption) (*ProjectsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ProjectsResponse)
@@ -341,6 +401,11 @@ type AuthServiceServer interface {
 	RevokeKey(context.Context, *UserRequest) (*RevokeKeyResponse, error)
 	SetKeyOrigins(context.Context, *SetKeyOriginsRequest) (*KeyOriginsResponse, error)
 	ListKeyOrigins(context.Context, *ListKeyOriginsRequest) (*KeyOriginsResponse, error)
+	ListAccessTokens(context.Context, *UserRequest) (*AccessTokensResponse, error)
+	CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*CreateAccessTokenResponse, error)
+	UpdateAccessToken(context.Context, *UpdateAccessTokenRequest) (*SimpleResponse, error)
+	RevokeAccessToken(context.Context, *RevokeAccessTokenRequest) (*SimpleResponse, error)
+	ValidateAccessToken(context.Context, *ValidateAccessTokenRequest) (*AccessTokenIdentity, error)
 	ListMyProjects(context.Context, *UserRequest) (*ProjectsResponse, error)
 	ListProjects(context.Context, *UserRequest) (*ProjectsResponse, error)
 	SaveProject(context.Context, *SaveProjectRequest) (*SimpleResponse, error)
@@ -402,6 +467,21 @@ func (UnimplementedAuthServiceServer) SetKeyOrigins(context.Context, *SetKeyOrig
 }
 func (UnimplementedAuthServiceServer) ListKeyOrigins(context.Context, *ListKeyOriginsRequest) (*KeyOriginsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListKeyOrigins not implemented")
+}
+func (UnimplementedAuthServiceServer) ListAccessTokens(context.Context, *UserRequest) (*AccessTokensResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListAccessTokens not implemented")
+}
+func (UnimplementedAuthServiceServer) CreateAccessToken(context.Context, *CreateAccessTokenRequest) (*CreateAccessTokenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateAccessToken not implemented")
+}
+func (UnimplementedAuthServiceServer) UpdateAccessToken(context.Context, *UpdateAccessTokenRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateAccessToken not implemented")
+}
+func (UnimplementedAuthServiceServer) RevokeAccessToken(context.Context, *RevokeAccessTokenRequest) (*SimpleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RevokeAccessToken not implemented")
+}
+func (UnimplementedAuthServiceServer) ValidateAccessToken(context.Context, *ValidateAccessTokenRequest) (*AccessTokenIdentity, error) {
+	return nil, status.Error(codes.Unimplemented, "method ValidateAccessToken not implemented")
 }
 func (UnimplementedAuthServiceServer) ListMyProjects(context.Context, *UserRequest) (*ProjectsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyProjects not implemented")
@@ -706,6 +786,96 @@ func _AuthService_ListKeyOrigins_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AuthService_ListAccessTokens_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UserRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).ListAccessTokens(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_ListAccessTokens_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).ListAccessTokens(ctx, req.(*UserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_CreateAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateAccessTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).CreateAccessToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_CreateAccessToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).CreateAccessToken(ctx, req.(*CreateAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_UpdateAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateAccessTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).UpdateAccessToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_UpdateAccessToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).UpdateAccessToken(ctx, req.(*UpdateAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_RevokeAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RevokeAccessTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).RevokeAccessToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_RevokeAccessToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).RevokeAccessToken(ctx, req.(*RevokeAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_ValidateAccessToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ValidateAccessTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).ValidateAccessToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_ValidateAccessToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).ValidateAccessToken(ctx, req.(*ValidateAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AuthService_ListMyProjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(UserRequest)
 	if err := dec(in); err != nil {
@@ -948,6 +1118,26 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListKeyOrigins",
 			Handler:    _AuthService_ListKeyOrigins_Handler,
+		},
+		{
+			MethodName: "ListAccessTokens",
+			Handler:    _AuthService_ListAccessTokens_Handler,
+		},
+		{
+			MethodName: "CreateAccessToken",
+			Handler:    _AuthService_CreateAccessToken_Handler,
+		},
+		{
+			MethodName: "UpdateAccessToken",
+			Handler:    _AuthService_UpdateAccessToken_Handler,
+		},
+		{
+			MethodName: "RevokeAccessToken",
+			Handler:    _AuthService_RevokeAccessToken_Handler,
+		},
+		{
+			MethodName: "ValidateAccessToken",
+			Handler:    _AuthService_ValidateAccessToken_Handler,
 		},
 		{
 			MethodName: "ListMyProjects",

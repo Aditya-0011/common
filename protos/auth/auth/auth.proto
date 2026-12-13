@@ -100,6 +100,93 @@ message RotateKeyResponse {
   string previous_key_hash = 3;
 }
 
+message AccessToken {
+  int32 id = 1;
+  string name = 2;
+  string hint = 3;
+  repeated string scopes = 4;
+  repeated string folders = 5;
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  optional google.protobuf.Timestamp last_used_at = 8;
+}
+
+message AccessTokensResponse {
+  repeated AccessToken tokens = 1;
+}
+
+message CreateAccessTokenRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string name = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 60
+  ];
+  repeated string scopes = 3 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string = {
+      in: ["folio.read", "folio.create", "folio.edit", "folio.organise", "folio.publish"]
+    }
+  ];
+  repeated string folders = 4 [
+    (buf.validate.field).repeated.max_items = 10,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string.max_len = 255,
+    (buf.validate.field).repeated.items.string.pattern = "^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+  int32 expires_in_days = 5 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 365
+  ];
+}
+
+message CreateAccessTokenResponse {
+  AccessToken token = 1;
+  string secret = 2;
+}
+
+message UpdateAccessTokenRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+  string name = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 60
+  ];
+  repeated string scopes = 4 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string = {
+      in: ["folio.read", "folio.create", "folio.edit", "folio.organise", "folio.publish"]
+    }
+  ];
+  repeated string folders = 5 [
+    (buf.validate.field).repeated.max_items = 10,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string.max_len = 255,
+    (buf.validate.field).repeated.items.string.pattern = "^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+}
+
+message RevokeAccessTokenRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  int32 id = 2 [(buf.validate.field).int32.gt = 0];
+}
+
+message ValidateAccessTokenRequest {
+  string token = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 256
+  ];
+}
+
+message AccessTokenIdentity {
+  Identity identity = 1;
+  int32 token_id = 2;
+  string name = 3;
+  repeated string scopes = 4;
+  repeated string folders = 5;
+}
+
 message CompleteFirstLoginRequest {
   int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
   string new_password = 2 [
@@ -276,6 +363,12 @@ service AuthService {
   rpc RevokeKey(UserRequest) returns (RevokeKeyResponse);
   rpc SetKeyOrigins(SetKeyOriginsRequest) returns (KeyOriginsResponse);
   rpc ListKeyOrigins(ListKeyOriginsRequest) returns (KeyOriginsResponse);
+
+  rpc ListAccessTokens(UserRequest) returns (AccessTokensResponse);
+  rpc CreateAccessToken(CreateAccessTokenRequest) returns (CreateAccessTokenResponse);
+  rpc UpdateAccessToken(UpdateAccessTokenRequest) returns (SimpleResponse);
+  rpc RevokeAccessToken(RevokeAccessTokenRequest) returns (SimpleResponse);
+  rpc ValidateAccessToken(ValidateAccessTokenRequest) returns (AccessTokenIdentity);
 
   rpc ListMyProjects(UserRequest) returns (ProjectsResponse);
 
