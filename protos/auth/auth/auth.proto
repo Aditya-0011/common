@@ -109,6 +109,7 @@ message AccessToken {
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp expires_at = 7;
   optional google.protobuf.Timestamp last_used_at = 8;
+  string client_id = 9;
 }
 
 message AccessTokensResponse {
@@ -185,6 +186,130 @@ message AccessTokenIdentity {
   string name = 3;
   repeated string scopes = 4;
   repeated string folders = 5;
+}
+
+message RegisterOAuthClientRequest {
+  string name = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 60
+  ];
+  repeated string redirect_uris = 2 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.max_items = 20,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string.max_len = 2048
+  ];
+  bool confidential = 3;
+}
+
+message RegisterOAuthClientResponse {
+  string client_id = 1;
+  string client_secret = 2;
+  google.protobuf.Timestamp created_at = 3;
+}
+
+message GetOAuthClientRequest {
+  string client_id = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 512
+  ];
+}
+
+message OAuthClient {
+  string client_id = 1;
+  string name = 2;
+  repeated string redirect_uris = 3;
+}
+
+message AuthorizeOAuthClientRequest {
+  int32 user_id = 1 [(buf.validate.field).int32.gt = 0];
+  string client_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 512
+  ];
+  string name = 3 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 60
+  ];
+  string redirect_uri = 4 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 2048
+  ];
+  string code_challenge = 5 [(buf.validate.field).string.pattern = "^[A-Za-z0-9_-]{43}$"];
+  int32 expires_in_days = 6 [
+    (buf.validate.field).int32.gte = 1,
+    (buf.validate.field).int32.lte = 365
+  ];
+  repeated string scopes = 7 [
+    (buf.validate.field).repeated.min_items = 1,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string = {
+      in: ["folio.read", "folio.create", "folio.edit", "folio.organise", "folio.publish"]
+    }
+  ];
+  repeated string folders = 8 [
+    (buf.validate.field).repeated.max_items = 10,
+    (buf.validate.field).repeated.unique = true,
+    (buf.validate.field).repeated.items.string.max_len = 255,
+    (buf.validate.field).repeated.items.string.pattern = "^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$"
+  ];
+}
+
+message AuthorizeOAuthClientResponse {
+  string code = 1;
+}
+
+message ExchangeOAuthCodeRequest {
+  string code = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 256
+  ];
+  string client_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 512
+  ];
+  string client_secret = 3 [
+    (buf.validate.field).string.max_len = 256
+  ];
+  string redirect_uri = 4 [
+    (buf.validate.field).string.max_len = 2048
+  ];
+  string code_verifier = 5 [(buf.validate.field).string.pattern = "^[A-Za-z0-9._~-]{43,128}$"];
+}
+
+message RefreshOAuthTokenRequest {
+  string refresh_token = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 256
+  ];
+  string client_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 512
+  ];
+  string client_secret = 3 [
+    (buf.validate.field).string.max_len = 256
+  ];
+}
+
+message RevokeOAuthTokenRequest {
+  string token = 1 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 256
+  ];
+  string client_id = 2 [
+    (buf.validate.field).string.min_len = 1,
+    (buf.validate.field).string.max_len = 512
+  ];
+  string client_secret = 3 [
+    (buf.validate.field).string.max_len = 256
+  ];
+}
+
+message OAuthTokensResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int32 expires_in = 3;
+  repeated string scopes = 4;
 }
 
 message CompleteFirstLoginRequest {
@@ -369,6 +494,13 @@ service AuthService {
   rpc UpdateAccessToken(UpdateAccessTokenRequest) returns (SimpleResponse);
   rpc RevokeAccessToken(RevokeAccessTokenRequest) returns (SimpleResponse);
   rpc ValidateAccessToken(ValidateAccessTokenRequest) returns (AccessTokenIdentity);
+
+  rpc RegisterOAuthClient(RegisterOAuthClientRequest) returns (RegisterOAuthClientResponse);
+  rpc GetOAuthClient(GetOAuthClientRequest) returns (OAuthClient);
+  rpc AuthorizeOAuthClient(AuthorizeOAuthClientRequest) returns (AuthorizeOAuthClientResponse);
+  rpc ExchangeOAuthCode(ExchangeOAuthCodeRequest) returns (OAuthTokensResponse);
+  rpc RefreshOAuthToken(RefreshOAuthTokenRequest) returns (OAuthTokensResponse);
+  rpc RevokeOAuthToken(RevokeOAuthTokenRequest) returns (SimpleResponse);
 
   rpc ListMyProjects(UserRequest) returns (ProjectsResponse);
 

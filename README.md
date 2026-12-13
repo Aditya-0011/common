@@ -25,7 +25,7 @@ This section explains the technologies and physical layout of the contracts repo
 - `contracts/go/grpcx/`: Hand-written gRPC plumbing shared by the Go services and the gateway: server setup (Prometheus metrics, recovery, logging, service-token auth, deadline and validation interceptors, health checks, optional TLS, graceful shutdown, and a loopback `/metrics` listener on `METRICS_ADDR` exporting `grpc_server_handled_total` and `grpc_server_handling_seconds`) and an authenticated client dialer (32 MiB receive limit, so large responses such as Wallet exports fit)
 - `contracts/csharp/`: Generated C# contracts
 - `contracts/csharp/Grpcx/`: Hand-written gRPC plumbing for C# services, the counterpart of `grpcx` in Go: `AddGrpcxServer` (Kestrel on `INTERNAL_BIND_IP`, optional TLS, JSON logging, service-token auth, logging/error mapping and validation interceptors, health checks, shutdown timeout), `RpcTimeout`, `IRequestValidator` for custom validation, and `GrpcxClient` for authenticated channels. Shipped in the `Contracts` NuGet package
-- `protos/auth/`: Auth service definitions (users, projects and permissions, API keys, MCP access tokens)
+- `protos/auth/`: Auth service definitions (users, projects and permissions, API keys, MCP access tokens, OAuth clients and connections)
 - `protos/manager/`: Manager service definitions
 - `protos/wallet/`: Wallet service definitions
 - `protos/tools/`: Tools service definitions (Folio notes, encrypted-notes vault, publishing, Stencil patterns)
