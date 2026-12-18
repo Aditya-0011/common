@@ -3206,27 +3206,23 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\tclient_id\x18\t \x01(\tR\bclientIdB\x0f\n" +
 	"\r_last_used_at\"A\n" +
 	"\x14AccessTokensResponse\x12)\n" +
-	"\x06tokens\x18\x01 \x03(\v2\x11.auth.AccessTokenR\x06tokens\"\xe5\x02\n" +
+	"\x06tokens\x18\x01 \x03(\v2\x11.auth.AccessTokenR\x06tokens\"\xc6\x02\n" +
 	"\x18CreateAccessTokenRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x1d\n" +
-	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18<R\x04name\x12k\n" +
-	"\x06scopes\x18\x03 \x03(\tBS\xbaHP\x92\x01M\b\x01\x18\x01\"GrER\n" +
-	"folio.readR\ffolio.createR\n" +
-	"folio.editR\x0efolio.organiseR\rfolio.publishR\x06scopes\x12g\n" +
+	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18<R\x04name\x12L\n" +
+	"\x06scopes\x18\x03 \x03(\tB4\xbaH1\x92\x01.\b\x01\x18\x01\"(r&\x18@2\"^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$R\x06scopes\x12g\n" +
 	"\afolders\x18\x04 \x03(\tBM\xbaHJ\x92\x01G\x10\n" +
 	"\x18\x01\"Ar?\x18\xff\x012:^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$R\afolders\x122\n" +
 	"\x0fexpires_in_days\x18\x05 \x01(\x05B\n" +
 	"\xbaH\a\x1a\x05\x18\xed\x02(\x01R\rexpiresInDays\"\\\n" +
 	"\x19CreateAccessTokenResponse\x12'\n" +
 	"\x05token\x18\x01 \x01(\v2\x11.auth.AccessTokenR\x05token\x12\x16\n" +
-	"\x06secret\x18\x02 \x01(\tR\x06secret\"\xca\x02\n" +
+	"\x06secret\x18\x02 \x01(\tR\x06secret\"\xab\x02\n" +
 	"\x18UpdateAccessTokenRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12\x17\n" +
 	"\x02id\x18\x02 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x02id\x12\x1d\n" +
-	"\x04name\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18<R\x04name\x12k\n" +
-	"\x06scopes\x18\x04 \x03(\tBS\xbaHP\x92\x01M\b\x01\x18\x01\"GrER\n" +
-	"folio.readR\ffolio.createR\n" +
-	"folio.editR\x0efolio.organiseR\rfolio.publishR\x06scopes\x12g\n" +
+	"\x04name\x18\x03 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18<R\x04name\x12L\n" +
+	"\x06scopes\x18\x04 \x03(\tB4\xbaH1\x92\x01.\b\x01\x18\x01\"(r&\x18@2\"^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$R\x06scopes\x12g\n" +
 	"\afolders\x18\x05 \x03(\tBM\xbaHJ\x92\x01G\x10\n" +
 	"\x18\x01\"Ar?\x18\xff\x012:^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$R\afolders\"U\n" +
 	"\x18RevokeAccessTokenRequest\x12 \n" +
@@ -3256,7 +3252,7 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\vOAuthClient\x12\x1b\n" +
 	"\tclient_id\x18\x01 \x01(\tR\bclientId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12#\n" +
-	"\rredirect_uris\x18\x03 \x03(\tR\fredirectUris\"\x83\x04\n" +
+	"\rredirect_uris\x18\x03 \x03(\tR\fredirectUris\"\xe4\x03\n" +
 	"\x1bAuthorizeOAuthClientRequest\x12 \n" +
 	"\auser_id\x18\x01 \x01(\x05B\a\xbaH\x04\x1a\x02 \x00R\x06userId\x12'\n" +
 	"\tclient_id\x18\x02 \x01(\tB\n" +
@@ -3266,10 +3262,8 @@ const file_auth_auth_proto_rawDesc = "" +
 	"\xbaH\ar\x05\x10\x01\x18\x80\x10R\vredirectUri\x12A\n" +
 	"\x0ecode_challenge\x18\x05 \x01(\tB\x1a\xbaH\x17r\x152\x13^[A-Za-z0-9_-]{43}$R\rcodeChallenge\x122\n" +
 	"\x0fexpires_in_days\x18\x06 \x01(\x05B\n" +
-	"\xbaH\a\x1a\x05\x18\xed\x02(\x01R\rexpiresInDays\x12k\n" +
-	"\x06scopes\x18\a \x03(\tBS\xbaHP\x92\x01M\b\x01\x18\x01\"GrER\n" +
-	"folio.readR\ffolio.createR\n" +
-	"folio.editR\x0efolio.organiseR\rfolio.publishR\x06scopes\x12g\n" +
+	"\xbaH\a\x1a\x05\x18\xed\x02(\x01R\rexpiresInDays\x12L\n" +
+	"\x06scopes\x18\a \x03(\tB4\xbaH1\x92\x01.\b\x01\x18\x01\"(r&\x18@2\"^[a-z][a-z0-9-]*\\.[a-z][a-z0-9-]*$R\x06scopes\x12g\n" +
 	"\afolders\x18\b \x03(\tBM\xbaHJ\x92\x01G\x10\n" +
 	"\x18\x01\"Ar?\x18\xff\x012:^[\\p{L}\\p{N} ._()-]{1,64}(/[\\p{L}\\p{N} ._()-]{1,64}){0,9}$R\afolders\"2\n" +
 	"\x1cAuthorizeOAuthClientResponse\x12\x12\n" +
